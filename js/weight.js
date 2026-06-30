@@ -14,15 +14,15 @@ export const WeightModule = {
   // Preset templates (mapped by criteria code)
   PRESETS: {
     engagement: { C1: 40, C2: 20, C3: 10, C4: 15, C5: 5, C6: 10 },
-    audience:   { C1: 20, C2: 35, C3: 10, C4: 20, C5: 5, C6: 10 },
-    balanced:   { C1: 25, C2: 20, C3: 15, C4: 15, C5: 10, C6: 15 },
+    audience: { C1: 20, C2: 35, C3: 10, C4: 20, C5: 5, C6: 10 },
+    balanced: { C1: 25, C2: 20, C3: 15, C4: 15, C5: 10, C6: 15 },
   },
 
   PRESET_LABELS: {
-    equal:      'Distribusi Merata',
+    equal: 'Distribusi Merata',
     engagement: 'Fokus Engagement',
-    audience:   'Fokus Audiens',
-    balanced:   'Seimbang',
+    audience: 'Fokus Audiens',
+    balanced: 'Seimbang',
   },
 
   init() {
@@ -47,7 +47,7 @@ export const WeightModule = {
     const catSelect = document.getElementById('brief-product');
     if (catSelect) {
       const cats = [...new Set(appStorage.getAll('influencers').map(i => i.category))].sort();
-      catSelect.innerHTML = '<option value="">— Pilih kategori —</option>' + 
+      catSelect.innerHTML = '<option value="">— Pilih kategori —</option>' +
         cats.map(c => `<option value="${c}">${c}</option>`).join('');
     }
   },

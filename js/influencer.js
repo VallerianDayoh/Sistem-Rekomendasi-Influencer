@@ -216,6 +216,7 @@ export const InfluencerModule = {
       targetAudience: isNew ? 7 : this.data.find(i => i.id === form.infId.value).targetAudience,
       postingFreq: isNew ? 5 : this.data.find(i => i.id === form.infId.value).postingFreq,
       history: isNew ? 5 : this.data.find(i => i.id === form.infId.value).history,
+      contentCategory: isNew ? 7 : this.data.find(i => i.id === form.infId.value).contentCategory,
       picture: '../assets/images/placeholder.svg'
     };
 
@@ -231,7 +232,7 @@ export const InfluencerModule = {
         if (c.code === 'C1') val = item.engagement;
         else if (c.code === 'C2') val = item.targetAudience;
         else if (c.code === 'C3') val = item.followers;
-        else if (c.code === 'C4') val = 8;
+        else if (c.code === 'C4') val = item.contentCategory ?? 7;
         else if (c.code === 'C5') val = item.postingFreq;
         else if (c.code === 'C6') val = item.history;
         values[item.id][c.code] = val;

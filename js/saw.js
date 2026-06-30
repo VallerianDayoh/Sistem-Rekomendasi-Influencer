@@ -87,13 +87,13 @@ export const SAW = {
     // 5. Ranking
     // Sort descending by score
     const sorted = [...steps.preferenceValue].sort((a, b) => b.score - a.score);
-    
+
     // Assign Rank and Status
     const totalCount = sorted.length;
     steps.ranking = sorted.map((item, index) => {
       const rank = index + 1;
       const inf = influencers.find(i => i.id === item.id);
-      
+
       let status = 'Average';
       if (rank <= Math.ceil(totalCount * 0.3)) status = 'Recommended';
       else if (rank <= Math.ceil(totalCount * 0.7)) status = 'Good';
@@ -114,7 +114,7 @@ export const SAW = {
     // Save to history only if explicitly triggered or history is empty
     const history = appStorage.getAll('history');
     const isFresh = sessionStorage.getItem('freshCalculation') === role;
-    
+
     if (isFresh || history.length === 0) {
       history.unshift({
         time: new Date().toISOString(),

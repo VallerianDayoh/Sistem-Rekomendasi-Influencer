@@ -68,6 +68,7 @@ export const ValueModule = {
       'C1': 'engagement',
       'C2': 'targetAudience',
       'C3': 'followers',
+      'C4': 'contentCategory',
       'C5': 'postingFreq',
       'C6': 'history'
     };

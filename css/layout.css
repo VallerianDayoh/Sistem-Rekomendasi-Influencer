@@ -2,12 +2,15 @@
 
 /* ── App shell ──────────────────────────────────────────────────────────────── */
 body.app-body {
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 .app-shell {
   display: flex;
-  height: 100vh;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
   flex-direction: column;
 }
@@ -289,6 +292,7 @@ body.app-body {
 /* Page body */
 .page-body {
   padding: var(--spacing-xl);
+  padding-bottom: var(--spacing-xxl);
   flex: 1;
 }
 

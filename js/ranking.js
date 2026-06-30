@@ -43,8 +43,8 @@ export const RankingModule = {
       const inf = influencers.find(i => i.id === item.id);
       if (!inf) return;
 
-      const badgeClass = item.status === 'Recommended' ? 'badge-recommended' : 
-                         (item.status === 'Good' ? 'badge-good' : 'badge-average');
+      const badgeClass = item.status === 'Recommended' ? 'badge-recommended' :
+        (item.status === 'Good' ? 'badge-good' : 'badge-average');
 
       const tr = el('tr');
       tr.innerHTML = `
@@ -73,12 +73,12 @@ export const RankingModule = {
     App.showLoading();
     setTimeout(() => {
       this.result = SAW.calculate('admin');
-      
+
       // Render steps
       this.renderStepMatrix('matrix-decision', this.result.decisionMatrix);
       this.renderStepMatrix('matrix-normalization', this.result.normalizationMatrix);
       this.renderStepMatrix('matrix-weighted', this.result.weightedMatrix);
-      
+
       // Render final ranking
       this.renderTable();
 
@@ -93,7 +93,7 @@ export const RankingModule = {
     if (!container || !matrix.length) return;
 
     const criteria = appStorage.getAll('criteria');
-    
+
     let html = `
       <div class="table-container">
         <table>
@@ -118,7 +118,7 @@ export const RankingModule = {
     html += `</tbody></table></div>`;
     container.innerHTML = html;
   },
-  
+
   // UMKM Detail View
   loadDetailView(historyIndex) {
     // Filter history by role so UMKM detail only shows UMKM calculations
@@ -134,11 +134,11 @@ export const RankingModule = {
     }
 
     this.result = SAW.sortStepsByRanking({ ...history[historyIndex].steps });
-    
+
     this.renderStepMatrix('matrix-decision', this.result.decisionMatrix);
     this.renderStepMatrix('matrix-normalization', this.result.normalizationMatrix);
     this.renderStepMatrix('matrix-weighted', this.result.weightedMatrix);
-    
+
     // Preference values
     const prefContainer = document.getElementById('matrix-preference');
     if (prefContainer) {
