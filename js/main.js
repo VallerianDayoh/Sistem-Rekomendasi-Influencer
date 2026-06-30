@@ -1,4 +1,4 @@
-// main.js — Layout & UI orchestrator
+// main.js — Layout & UI orchestrator — ngatur layout sama UI utama
 import { Auth } from './auth.js';
 import { Icons, el } from './utils.js';
 
@@ -13,7 +13,7 @@ export const App = {
     this.setupModalAccessibility();
   },
 
-  // ─── Toast ────────────────────────────────────────────────────────────────
+  // ─── Toast — notifikasi popup ───
   setupToasts() {
     if (!document.getElementById('toast-container')) {
       const c = el('div', '');
@@ -23,7 +23,7 @@ export const App = {
       c.setAttribute('aria-atomic', 'true');
       document.body.appendChild(c);
     }
-    // Add skip-to-content link for accessibility
+    // Tambahin skip-to-content link buat accessibility
     if (!document.getElementById('skip-to-content')) {
       const skip = el('a', '');
       skip.id = 'skip-to-content';
@@ -51,7 +51,7 @@ export const App = {
     }, 3000);
   },
 
-  // ─── Loading overlay ──────────────────────────────────────────────────────
+  // ─── Loading overlay — overlay loading ───
   setupLoading() {
     if (!document.getElementById('loading-overlay')) {
       const overlay = el('div', '');
@@ -63,21 +63,21 @@ export const App = {
   showLoading()  { document.getElementById('loading-overlay')?.classList.add('active'); },
   hideLoading()  { document.getElementById('loading-overlay')?.classList.remove('active'); },
 
-  // ─── Modal Accessibility ───────────────────────────────────────────────────
+  // ─── Modal Accessibility — aksesibilitas modal ───
   setupModalAccessibility() {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         const activeModal = document.querySelector('.modal-overlay.active');
         if (activeModal) {
           activeModal.classList.remove('active');
-          // Return focus to trigger element
+          // Balikin fokus ke elemen trigger
           const trigger = document.activeElement;
           if (trigger) trigger.blur();
         }
       }
     });
 
-    // Observe modal open to set aria attributes and trap focus
+    // Observe modal open buat set aria attributes sama trap focus
     const observer = new MutationObserver((mutations) => {
       mutations.forEach(m => {
         const modal = m.target;
@@ -85,7 +85,7 @@ export const App = {
           modal.setAttribute('role', 'dialog');
           modal.setAttribute('aria-modal', 'true');
           modal.setAttribute('aria-label', modal.querySelector('.modal-header h3')?.textContent || 'Dialog');
-          // Focus first form element
+          // Fokus ke input pertama
           const firstInput = modal.querySelector('input, select, textarea, button[type="submit"]');
           if (firstInput) setTimeout(() => firstInput.focus(), 100);
         } else {
@@ -99,7 +99,7 @@ export const App = {
     });
   },
 
-  // ─── Layout renderer ──────────────────────────────────────────────────────
+  // ─── Layout renderer — render layout ───
   renderLayout() {
     this._renderGlobalNav();
     this._renderSidebar();
@@ -136,7 +136,7 @@ export const App = {
         </button>
       </div>`;
 
-    /* Glass nav scroll effect */
+    /* Efek scroll glass nav */
     const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -173,7 +173,7 @@ export const App = {
     const filename = path.split('/').pop() || 'index.html';
     const items    = this._navItems();
 
-    // Nav items
+    // Nav items — item-item navigasi
     const navHTML = items.map(link => {
       const isActive = filename === link.url;
       return `<a href="${link.url}" class="sidebar-link ${isActive ? 'active' : ''}" title="${link.text}" ${isActive ? 'aria-current="page"' : ''}>
@@ -182,7 +182,7 @@ export const App = {
       </a>`;
     }).join('');
 
-    // Logout at bottom of sidebar
+    // Logout di bagian bawah sidebar
     const logoutHTML = `
       <div class="sidebar-footer">
         <a href="#" class="sidebar-link sidebar-logout" onclick="logout(); return false;">
@@ -193,7 +193,7 @@ export const App = {
 
     sidebar.innerHTML = navHTML;
 
-    // Append logout to sidebar (parent element)
+    // Append logout ke sidebar (parent element)
     const sidebarEl = document.querySelector('.sidebar');
     if (sidebarEl) {
       sidebarEl.setAttribute('role', 'navigation');
@@ -207,8 +207,8 @@ export const App = {
   _renderPageHeader() {
     const pageTitle = document.querySelector('.page-title');
     if (!pageTitle) return;
-    // The title is already in the HTML; nothing needed here.
-    // Sub-nav-frosted is handled per-page in HTML.
+    // Judul udah ada di HTML; ga perlu apa-apa di sini.
+    // Sub-nav-frosted dihandle per-page di HTML.
   },
 
   _setupSidebarToggle() {
@@ -238,7 +238,7 @@ export const App = {
       overlay.addEventListener('click', closeSidebar);
     }
 
-    // Close mobile sidebar when a nav link is clicked
+    // Tutup sidebar mobile pas nav link diklik
     sidebar.querySelectorAll('.sidebar-link').forEach(link => {
       link.addEventListener('click', () => {
         if (window.innerWidth <= 833) closeSidebar();
@@ -247,8 +247,8 @@ export const App = {
   },
 };
 
-// ES modules are deferred — DOMContentLoaded may have already fired.
-// Check readyState first so the sidebar renders on every page load.
+// ES modules itu deferred — DOMContentLoaded mungkin udah keburu fired.
+// Cek readyState dulu biar sidebar tetap render di setiap page load.
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => App.init());
 } else {

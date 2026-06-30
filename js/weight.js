@@ -1,4 +1,4 @@
-// weight.js — Priority control with auto-balance, presets & lock
+// weight.js — Kontrol bobot dengan auto-balance, presets & lock
 import { appStorage } from './storage.js';
 import { Auth } from './auth.js';
 import { App } from './main.js';
@@ -11,7 +11,7 @@ export const WeightModule = {
   autoBalance: true,
   role: 'admin',
 
-  // Preset templates (mapped by criteria code)
+  // Template preset (di-map by criteria code)
   PRESETS: {
     engagement: { C1: 40, C2: 20, C3: 10, C4: 15, C5: 5, C6: 10 },
     audience: { C1: 20, C2: 35, C3: 10, C4: 20, C5: 5, C6: 10 },
@@ -25,6 +25,14 @@ export const WeightModule = {
     balanced: 'Seimbang',
   },
 
+  // Map goal value → nama preset
+  GOAL_PRESET_MAP: {
+    'Awareness':  'audience',    // Fokus Audiens — jangkauan follower gede
+    'Engagement': 'engagement',  // Fokus Engagement — interaksi tinggi
+    'Conversion': 'balanced',    // Seimbang — kombinasi engagement + konten
+    'Launching':  'audience',    // Fokus Audiens — jangkauan maks pas launch
+  },
+
   init() {
     const user = Auth.getCurrentUser();
     if (user) this.role = user.role;
@@ -33,7 +41,7 @@ export const WeightModule = {
     const allWeights = appStorage.get('weights');
     this.weights = allWeights[this.role] || {};
 
-    // Ensure all criteria have a weight & lock entry
+    // Pastiin semua kriteria punya weight & lock entry
     this.criteria.forEach(c => {
       if (this.weights[c.code] === undefined) this.weights[c.code] = 0;
       if (this.locked[c.code] === undefined) this.locked[c.code] = false;
@@ -43,12 +51,18 @@ export const WeightModule = {
     this.bindEvents();
     this.updateTotal();
 
-    // Populate brief categories dynamically based on influencers
+    // Populate kategori brief secara dinamis berdasarkan influencer
     const catSelect = document.getElementById('brief-product');
     if (catSelect) {
       const cats = [...new Set(appStorage.getAll('influencers').map(i => i.category))].sort();
       catSelect.innerHTML = '<option value="">— Pilih kategori —</option>' +
         cats.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    // Auto-apply preset berdasarkan brief goal yang udah disimpen (silent — ga ada toast)
+    const brief = appStorage.getBrief(this.role);
+    if (brief && brief.goal) {
+      this.applyBriefPreset(brief.goal, /* silent */ true);
     }
   },
 
@@ -59,33 +73,55 @@ export const WeightModule = {
     const genBtn = document.getElementById('btn-generate');
     if (genBtn) genBtn.addEventListener('click', () => {
       this.saveWeights();
-      // Flag so recommendation.html knows a fresh calculation was requested
+      // Flag biar recommendation.html tau ada fresh calculation
       sessionStorage.setItem('freshCalculation', this.role);
       window.location.href = 'recommendation.html';
     });
 
-    // Preset buttons
+    // Tombol preset
     document.querySelectorAll('[data-preset]').forEach(btn => {
       btn.addEventListener('click', () => this.applyPreset(btn.dataset.preset));
     });
 
-    // Auto-balance toggle
+    // Toggle auto-balance
     const abToggle = document.getElementById('auto-balance');
     if (abToggle) abToggle.addEventListener('change', (e) => {
       this.autoBalance = e.target.checked;
     });
 
-    // Normalize button
+    // Tombol normalize
     const normBtn = document.getElementById('btn-normalize');
     if (normBtn) normBtn.addEventListener('click', () => this.normalizeToHundred());
   },
 
-  // ── Presets ───────────────────────────────────────────────────────────────
+  // ── Brief-driven preset — preset dari brief ──
+  // Dipanggil dari weights.html pas user ganti dropdown Tujuan Kampanye.
+  // silent=true suppress toast sukses (dipake pas init biar ga berisik).
+  applyBriefPreset(goal, silent = false) {
+    const presetName = this.GOAL_PRESET_MAP[goal];
+    if (!presetName) return;
+    // Apply preset, terus optionally suppress toast-nya
+    // sama swap fungsi toast sementara.
+    if (silent) {
+      const originalToast = App.showToast.bind(App);
+      App.showToast = () => {};
+      this.applyPreset(presetName);
+      App.showToast = originalToast;
+    } else {
+      this.applyPreset(presetName);
+      App.showToast(
+        `Bobot otomatis disesuaikan untuk tujuan "${goal}"`,
+        'info'
+      );
+    }
+  },
+
+  // ── Presets — template preset ──
   applyPreset(name) {
     let presetWeights;
 
     if (name === 'equal') {
-      // Distribute 100% equally across all criteria
+      // Distribusi 100% rata ke semua kriteria
       const n = this.criteria.length;
       const base = Math.floor(100 / n);
       const remainder = 100 - base * n;
@@ -97,7 +133,7 @@ export const WeightModule = {
       presetWeights = { ...this.PRESETS[name] };
     }
 
-    // Apply preset values; track which criteria are NOT covered by the preset
+    // Apply nilai preset; track kriteria mana yang GA ke-cover preset
     const unmatchedCodes = [];
     let presetSum = 0;
     this.criteria.forEach(c => {
@@ -110,11 +146,11 @@ export const WeightModule = {
       }
     });
 
-    // If total isn't 100, distribute the remainder so the preset is always usable
+    // Kalo total bukan 100, distribusi sisa biar preset selalu usable
     if (presetSum !== 100) {
       const remaining = 100 - presetSum;
       if (unmatchedCodes.length > 0) {
-        // User-added criteria exist — distribute remainder among them
+        // Ada kriteria tambahan dari user — distribusi sisa ke mereka
         const target = Math.max(0, remaining);
         const each = Math.floor(target / unmatchedCodes.length);
         const rem = target - each * unmatchedCodes.length;
@@ -122,12 +158,12 @@ export const WeightModule = {
           this.weights[code] = each + (i < rem ? 1 : 0);
         });
       } else if (presetSum > 0) {
-        // No unmatched criteria (e.g. a criterion was deleted) — scale proportionally
+        // Ga ada kriteria yang unmatched (e.g. kriteria kehapus) — scale proporsional
         const ratio = 100 / presetSum;
         this.criteria.forEach(c => {
           this.weights[c.code] = Math.round(this.weights[c.code] * ratio);
         });
-        // Fix rounding error on first criterion
+        // Fix rounding error di kriteria pertama
         const actualSum = this.criteria.reduce((s, c) => s + this.weights[c.code], 0);
         const diff = 100 - actualSum;
         if (diff !== 0 && this.criteria.length > 0) {
@@ -136,7 +172,7 @@ export const WeightModule = {
       }
     }
 
-    // Unlock all when applying a preset
+    // Unlock semua pas apply preset
     this.criteria.forEach(c => { this.locked[c.code] = false; });
 
     this.renderForm();
@@ -144,7 +180,7 @@ export const WeightModule = {
     App.showToast(`Preset "${this.PRESET_LABELS[name]}" diterapkan`, 'success');
   },
 
-  // ── Render ────────────────────────────────────────────────────────────────
+  // ── Render — render form ──
   renderForm() {
     const container = document.getElementById('weights-container');
     if (!container) return;
@@ -188,7 +224,7 @@ export const WeightModule = {
 
       container.appendChild(card);
 
-      // Bind slider & number events
+      // Bind event slider & number
       const slider = card.querySelector(`#slider-${c.code}`);
       const numInput = card.querySelector(`#num-${c.code}`);
 
@@ -207,13 +243,13 @@ export const WeightModule = {
         this.handleWeightChange(c.code, val);
       });
 
-      // Lock toggle
+      // Toggle lock
       const lockBtn = card.querySelector('.lock-btn');
       lockBtn.addEventListener('click', () => this.toggleLock(c.code));
     });
   },
 
-  // ── Weight change handler ──────────────────────────────────────────────────
+  // ── Weight change handler — handler perubahan bobot ──
   handleWeightChange(code, newValue) {
     const oldValue = this.weights[code];
 
@@ -228,7 +264,7 @@ export const WeightModule = {
     this.updateTotal();
   },
 
-  // ── Auto-balance algorithm ────────────────────────────────────────────────
+  // ── Auto-balance algorithm — algoritma auto-balance ──
   balanceOthers(changedCode, oldVal, newVal) {
     if (oldVal === newVal) return;
 
@@ -243,26 +279,26 @@ export const WeightModule = {
     const targetOtherSum = otherSum - delta;
 
     if (targetOtherSum <= 0) {
-      // Not enough room — clamp others to 0, cap changed value
+      // Ga cukup room — clamp yang lain ke 0, cap nilai yang diubah
       otherCodes.forEach(code => { this.weights[code] = 0; });
       const lockedSum = this.criteria
         .filter(c => this.locked[c.code])
         .reduce((sum, c) => sum + this.weights[c.code], 0);
       this.weights[changedCode] = Math.min(100 - lockedSum, newVal);
     } else if (otherSum === 0) {
-      // Others are all 0 — distribute equally
+      // Yang lain semua 0 — distribusi rata
       const each = Math.floor(targetOtherSum / otherCodes.length);
       const remainder = targetOtherSum - each * otherCodes.length;
       otherCodes.forEach((code, i) => {
         this.weights[code] = each + (i < remainder ? 1 : 0);
       });
     } else {
-      // Scale proportionally
+      // Scale proporsional
       const ratio = targetOtherSum / otherSum;
       otherCodes.forEach(code => {
         this.weights[code] = Math.round(this.weights[code] * ratio);
       });
-      // Fix rounding error on first unlocked other
+      // Fix rounding error di unlocked other pertama
       const actualSum = otherCodes.reduce((s, code) => s + this.weights[code], 0);
       const diff = targetOtherSum - actualSum;
       if (diff !== 0) {
@@ -271,7 +307,7 @@ export const WeightModule = {
     }
   },
 
-  // ── Normalize to 100% ─────────────────────────────────────────────────────
+  // ── Normalize ke 100% ──
   normalizeToHundred() {
     const unlockedCodes = this.criteria
       .filter(c => !this.locked[c.code])
@@ -290,7 +326,7 @@ export const WeightModule = {
     const currentSum = unlockedCodes.reduce((s, code) => s + this.weights[code], 0);
 
     if (currentSum === 0) {
-      // All zero — distribute equally
+      // Semua nol — distribusi rata
       const each = Math.floor(target / unlockedCodes.length);
       const remainder = target - each * unlockedCodes.length;
       unlockedCodes.forEach((code, i) => {
@@ -314,14 +350,14 @@ export const WeightModule = {
     App.showToast('Bobot disamakan ke 100%', 'success');
   },
 
-  // ── Lock toggle ────────────────────────────────────────────────────────────
+  // ── Lock toggle — toggle kunci ──
   toggleLock(code) {
     this.locked[code] = !this.locked[code];
     this.renderForm();
     this.updateTotal();
   },
 
-  // ── UI sync ───────────────────────────────────────────────────────────────
+  // ── UI sync — sinkronisasi UI ──
   updateUI() {
     this.criteria.forEach(c => {
       const val = this.weights[c.code] || 0;
@@ -337,7 +373,7 @@ export const WeightModule = {
     });
   },
 
-  // ── Total & status ────────────────────────────────────────────────────────
+  // ── Total & status — total sama status ──
   updateTotal() {
     const total = Object.values(this.weights).reduce((a, b) => a + b, 0);
     const totalEl = document.getElementById('total-weight');
@@ -375,7 +411,7 @@ export const WeightModule = {
     if (genBtn) genBtn.disabled = (total !== 100);
   },
 
-  // ── Save ───────────────────────────────────────────────────────────────────
+  // ── Save — simpan bobot ──
   saveWeights() {
     const total = Object.values(this.weights).reduce((a, b) => a + b, 0);
     if (total !== 100) {

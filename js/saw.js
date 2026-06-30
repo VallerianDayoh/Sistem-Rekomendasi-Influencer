@@ -1,16 +1,28 @@
-// saw.js
+// saw.js — algoritma SAW (Simple Additive Weighting)
 import { appStorage } from './storage.js';
 
 export const SAW = {
   calculate(role = 'admin') {
-    const influencers = appStorage.getAll('influencers');
+    const allInfluencers = appStorage.getAll('influencers');
     const criteria = appStorage.getAll('criteria');
     const allWeights = appStorage.get('weights');
     const weights = allWeights[role]; // e.g., { 'C1': 25, 'C2': 20, ... }
     const values = appStorage.get('values'); // { 'I01': { 'C1': 4.5, ... }, ... }
 
-    if (!influencers.length || !criteria.length || !weights || !values) {
+    if (!allInfluencers.length || !criteria.length || !weights || !values) {
       return null;
+    }
+
+    // --- Filter brief-aware (PBI-04) ---
+    // Apply category filter cuma kalo brief punya product category.
+    // Buat role 'admin', brief ga dipake jadi semua influencer masuk.
+    const brief = appStorage.getBrief(role);
+    let influencers = allInfluencers;
+    if (brief && brief.product) {
+      const filtered = allInfluencers.filter(i => i.category === brief.product);
+      // Cuma narrow pool kalo ada influencer yang match;
+      // otherwise fallback ke list penuh biar kalkulasi ga return kosong.
+      if (filtered.length > 0) influencers = filtered;
     }
 
     const steps = {
@@ -19,22 +31,24 @@ export const SAW = {
       normalizationMatrix: [],
       weightedMatrix: [],
       preferenceValue: [],
-      ranking: []
+      ranking: [],
+      // Snapshot brief yang dipake waktu kalkulasi ini biar UI bisa tampilin
+      briefContext: brief || null
     };
 
-    // 1. Original Data & Decision Matrix (Xij)
+    // 1. Original Data & Decision Matrix (Xij) — data awal
     influencers.forEach(inf => {
       const row = { id: inf.id, name: inf.name, platform: inf.platform, followers: inf.followers, values: {} };
       criteria.forEach(c => {
-        // Fallback to 0 if no value exists
+        // Fallback ke 0 kalo ga ada nilai
         row.values[c.code] = (values[inf.id] && values[inf.id][c.code]) ? parseFloat(values[inf.id][c.code]) : 0;
       });
       steps.originalData.push(row);
       steps.decisionMatrix.push(row);
     });
 
-    // 2. Normalization Matrix (Rij)
-    // Find Max/Min for each criterion
+    // 2. Normalization Matrix (Rij) — normalisasi
+    // Cari Max/Min tiap kriteria
     const extrems = {};
     criteria.forEach(c => {
       let vals = steps.decisionMatrix.map(row => row.values[c.code]);
@@ -42,7 +56,7 @@ export const SAW = {
         max: Math.max(...vals),
         min: Math.min(...vals)
       };
-      // Prevent division by zero
+      // Biar ga division by zero
       if (extrems[c.code].max === 0) extrems[c.code].max = 1;
     });
 
@@ -53,25 +67,25 @@ export const SAW = {
         if (c.type === 'Benefit') {
           normRow.values[c.code] = val / extrems[c.code].max;
         } else {
-          // Cost criteria (if any): Min / Xij
+          // Cost criteria (kalo ada): Min / Xij
           normRow.values[c.code] = extrems[c.code].min / (val === 0 ? 1 : val);
         }
       });
       steps.normalizationMatrix.push(normRow);
     });
 
-    // 3. Weighted Matrix
+    // 3. Weighted Matrix — matriks terboboti
     steps.normalizationMatrix.forEach(row => {
       const weightRow = { id: row.id, name: row.name, values: {} };
       criteria.forEach(c => {
-        // Convert weight % to decimal (e.g. 25 -> 0.25)
+        // Konversi bobot % ke desimal (e.g. 25 -> 0.25)
         const w = (weights[c.code] || 0) / 100;
         weightRow.values[c.code] = row.values[c.code] * w;
       });
       steps.weightedMatrix.push(weightRow);
     });
 
-    // 4. Preference Value (Vi)
+    // 4. Preference Value (Vi) — nilai preferensi
     steps.weightedMatrix.forEach(row => {
       let total = 0;
       criteria.forEach(c => {
@@ -84,11 +98,11 @@ export const SAW = {
       });
     });
 
-    // 5. Ranking
+    // 5. Ranking — urutan ranking
     // Sort descending by score
     const sorted = [...steps.preferenceValue].sort((a, b) => b.score - a.score);
 
-    // Assign Rank and Status
+    // Assign Rank sama Status
     const totalCount = sorted.length;
     steps.ranking = sorted.map((item, index) => {
       const rank = index + 1;
@@ -111,7 +125,7 @@ export const SAW = {
 
     SAW.sortStepsByRanking(steps);
 
-    // Save to history only if explicitly triggered or history is empty
+    // Save ke history cuma kalo di-trigger eksplisit atau history kosong
     const history = appStorage.getAll('history');
     const isFresh = sessionStorage.getItem('freshCalculation') === role;
 

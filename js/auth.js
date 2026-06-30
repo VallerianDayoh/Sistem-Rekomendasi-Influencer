@@ -1,4 +1,4 @@
-// auth.js
+// auth.js — autentikasi & session
 import { appStorage } from './storage.js';
 
 const SESSION_KEY = 'app_influencer_session';

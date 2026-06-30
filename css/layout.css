@@ -1,10 +1,11 @@
-/* layout.css — App shell, sidebar, global-nav, responsive collapsing */
+/* layout.css — App shell, sidebar, global-nav, responsive */
 
-/* ── App shell ──────────────────────────────────────────────────────────────── */
+/* ── App shell — container utama ── */
 body.app-body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  padding-top: 60px; /* space buat global-nav yang fixed */
 }
 
 .app-shell {
@@ -15,20 +16,21 @@ body.app-body {
   flex-direction: column;
 }
 
-/* ── Global nav ─────────────────────────────────────────────────────────────── */
+/* ── Global nav — navbar atas ── */
 .global-nav {
   background: rgba(255,255,255,0.6);
   backdrop-filter: blur(28px) saturate(1.2);
   -webkit-backdrop-filter: blur(28px) saturate(1.2);
   color: var(--color-ink);
   height: 60px;
-  min-height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--spacing-lg);
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 200;
   gap: var(--spacing-md);
   border-bottom: 1px solid rgba(255,255,255,0.7);
@@ -64,7 +66,7 @@ body.app-body {
   stroke-width: 2;
 }
 
-/* Brand text styling (two-tone accent) */
+/* Styling brand text (two-tone accent) */
 .brand-text {
   font-size: 14px;
   font-weight: 600;
@@ -101,7 +103,7 @@ body.app-body {
   letter-spacing: 0.04em;
 }
 
-/* sidebar toggle button inside global-nav */
+/* Tombol toggle sidebar di dalem global-nav */
 .sidebar-toggle-btn {
   background: none;
   border: none;
@@ -137,14 +139,13 @@ body.app-body {
   opacity: 1 !important;
 }
 
-/* ── Main body area (sidebar + content) ─────────────────────────────────────── */
+/* ── Area utama (sidebar + content) ── */
 .app-layout {
   display: flex;
   flex: 1;
-  overflow: hidden;
 }
 
-/* ── Sidebar ─────────────────────────────────────────────────────────────────── */
+/* ── Sidebar — menu navigasi ── */
 .sidebar {
   width: 220px;
   min-width: 220px;
@@ -154,11 +155,16 @@ body.app-body {
   flex-direction: column;
   overflow-y: auto;
   overflow-x: hidden;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  height: calc(100vh - 60px);
+  max-height: calc(100vh - 60px);
   transition: width 0.25s ease, min-width 0.25s ease, transform 0.25s ease;
   z-index: 100;
 }
 
-/* Collapsed state (desktop) */
+/* State collapsed (desktop) */
 .sidebar.collapsed {
   width: 60px;
   min-width: 60px;
@@ -175,7 +181,7 @@ body.app-body {
   padding: var(--spacing-sm);
 }
 
-/* Overlay for mobile */
+/* Overlay buat mobile */
 .sidebar-overlay {
   display: none;
   position: fixed;
@@ -189,7 +195,7 @@ body.app-body {
   opacity: 1;
 }
 
-/* Nav items */
+/* Item-item navigasi */
 .sidebar-nav {
   display: flex;
   flex-direction: column;
@@ -235,7 +241,7 @@ body.app-body {
 }
 .sidebar-link.active .sidebar-icon svg { stroke: var(--color-primary); }
 
-/* Sidebar footer / logout */
+/* Footer sidebar / logout */
 .sidebar-footer {
   border-top: 1px solid var(--color-hairline);
   padding: var(--spacing-sm);
@@ -249,23 +255,30 @@ body.app-body {
   color: #d93025;
 }
 
-/* ── Main content area ───────────────────────────────────────────────────────── */
+/* ── Area konten utama ── */
 .main-content {
   flex: 1;
   background-color: var(--color-canvas-parchment);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+  margin-left: 220px;
+  transition: margin-left 0.25s ease;
 }
 
-/* Page sub-header (title + actions) */
+/* Sidebar collapsed: margin ikut mengecil */
+.sidebar.collapsed ~ .main-content,
+body.sidebar-collapsed .main-content {
+  margin-left: 60px;
+}
+
+/* Sub-header halaman (judul + aksi) */
 .page-header {
   background-color: rgba(245, 245, 247, 0.85);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--color-hairline);
   height: 72px;
-  min-height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -273,6 +286,7 @@ body.app-body {
   position: sticky;
   top: 0;
   z-index: 80;
+  flex-shrink: 0;
 }
 
 .page-header-title {
@@ -289,7 +303,7 @@ body.app-body {
   gap: var(--spacing-md);
 }
 
-/* Page body */
+/* Body halaman */
 .page-body {
   padding: var(--spacing-xl);
   padding-bottom: var(--spacing-xxl);
@@ -304,7 +318,7 @@ body.app-body {
   max-width: 980px;
 }
 
-/* Sections / Tiles */
+/* Section / Tile */
 .section-light {
   background-color: var(--color-canvas);
   padding: var(--spacing-section) var(--spacing-xl);
@@ -314,12 +328,16 @@ body.app-body {
   padding: var(--spacing-section) var(--spacing-xl);
 }
 
-/* ── Responsive ──────────────────────────────────────────────────────────────── */
+/* ── Responsive ── */
 @media (max-width: 833px) {
-  body.app-body { overflow: auto; }
+  body.app-body { overflow: auto; padding-top: 60px; }
   .app-shell    { height: auto; }
-  .app-layout   { overflow: visible; }
-  .main-content { overflow: visible; }
+
+  /* Sidebar masuk off-canvas: reset margin konten */
+  .main-content {
+    margin-left: 0 !important;
+    overflow: visible;
+  }
 
   .sidebar {
     position: fixed;
@@ -338,21 +356,21 @@ body.app-body {
   }
   .page-header {
     position: sticky;
-    top: 60px;
+    top: 0;
   }
   .page-body {
     padding: var(--spacing-md);
   }
   .nav-user-email { display: none; }
 
-  /* Show overlay only when sidebar is open */
+  /* Overlay muncul pas sidebar open */
   .sidebar.open ~ .sidebar-overlay,
   body.sidebar-open .sidebar-overlay {
     opacity: 1;
   }
 }
 
-/* ── Print ───────────────────────────────────────────────────────────────────── */
+/* ── Print ── */
 @media print {
   .global-nav, .sidebar, .page-header,
   .sidebar-overlay, .btn, .pagination,

@@ -1,10 +1,10 @@
 /* table.css */
-/* Data Tables */
+/* Data Tables — tabel data */
 .table-container {
   background-color: var(--color-canvas);
   border: 1px solid var(--color-hairline);
   border-radius: var(--rounded-lg);
-  overflow: hidden;       /* keep rounded corners intact; rely on inner scroll if needed */
+  overflow: hidden;       /* biar rounded corners tetap rapi; scroll di dalem aja */
   margin-bottom: var(--spacing-lg);
   max-width: 100%;
 }
@@ -30,7 +30,7 @@ th, td {
   vertical-align: middle;
 }
 
-/* Ensure corners are rounded to fit the container */
+/* Biar sudut rounded sesuai container */
 thead tr:first-child th:first-child {
   border-top-left-radius: calc(var(--rounded-lg) - 1px);
 }
@@ -87,7 +87,7 @@ tbody tr:hover {
   background-color: var(--color-surface-pearl);
 }
 
-/* Avatar in Table */
+/* Avatar di tabel */
 .td-avatar {
   display: flex;
   align-items: center;
@@ -98,7 +98,7 @@ tbody tr:hover {
 .td-avatar img, .td-avatar .avatar-placeholder {
   width: 40px;
   height: 40px;
-  min-width: 40px;     /* prevent flex from shrinking the avatar */
+  min-width: 40px;     /* biar avatar ga ke-shrink sama flex */
   border-radius: var(--rounded-full);
   object-fit: cover;
   flex-shrink: 0;
@@ -115,7 +115,7 @@ tbody tr:hover {
   color: var(--color-ink-muted-80);
 }
 
-/* Badges */
+/* Badges — label status */
 .badge {
   display: inline-block;
   padding: 4px 8px;
@@ -137,7 +137,7 @@ tbody tr:hover {
   color: #7a7a7a;
 }
 
-/* Pagination */
+/* Pagination — navigasi halaman */
 .pagination {
   display: flex;
   align-items: center;
@@ -156,7 +156,7 @@ tbody tr:hover {
   gap: var(--spacing-xs);
 }
 
-/* Editable Table Cells */
+/* Editable Table Cells — cell tabel yang bisa diedit */
 td.editable {
   padding: 0;
 }
@@ -176,7 +176,7 @@ td.editable input:focus {
   background-color: var(--color-canvas);
 }
 
-/* Toolbar */
+/* Toolbar — bar alat tabel */
 .table-toolbar {
   display: flex;
   justify-content: space-between;
@@ -192,7 +192,7 @@ td.editable input:focus {
   flex-wrap: wrap;
 }
 
-/* Responsive Tables */
+/* Responsive Tables — tabel di mobile */
 @media (max-width: 640px) {
   .table-toolbar-left {
     flex-direction: column;

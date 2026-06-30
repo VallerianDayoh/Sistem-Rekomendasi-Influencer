@@ -1,23 +1,23 @@
-// custom-dropdown.js — Converts native <select class="form-control"> into
-// custom-styled dropdowns. Uses a MutationObserver so that select elements
-// rendered dynamically by ES module scripts (which may run after the initial
-// DOMContentLoaded sweep) are also converted.
+// custom-dropdown.js — Convert native <select class="form-control"> jadi
+// dropdown custom. Pake MutationObserver biar select yang di-render
+// dinamis sama ES module scripts (yang bisa jalan setelah DOMContentLoaded)
+// juga ikut ke-convert.
 
 (function () {
   "use strict";
 
   /**
-   * Convert a single native <select> into a custom dropdown.
-   * Skips selects that have already been converted.
+   * Convert satu <select> native jadi dropdown custom.
+   * Skip yang udah di-convert.
    */
   function convertSelect(select) {
-    // Already converted?
+    // Udah di-convert?
     if (select.dataset.customDropdown === "true") return;
     if (!select.classList.contains("form-control")) return;
 
     select.dataset.customDropdown = "true";
 
-    // 1. Create custom wrapper
+    // 1. Buat wrapper custom
     var wrapper = document.createElement("div");
     wrapper.classList.add("custom-select-wrapper");
 
@@ -25,7 +25,7 @@
       wrapper.style.width = select.style.width;
     }
 
-    // 2. Create custom trigger
+    // 2. Buat trigger custom
     var trigger = document.createElement("div");
     trigger.classList.add("custom-select-trigger");
 
@@ -41,7 +41,7 @@
     trigger.appendChild(triggerText);
     wrapper.appendChild(trigger);
 
-    // 3. Create custom options container
+    // 3. Buat container options custom
     var optionsContainer = document.createElement("div");
     optionsContainer.classList.add("custom-options");
 
@@ -84,11 +84,11 @@
     populateOptions();
     wrapper.appendChild(optionsContainer);
 
-    // 4. Insert custom dropdown and hide native select
+    // 4. Masukin dropdown custom & sembunyikan select native
     select.parentNode.insertBefore(wrapper, select.nextSibling);
     select.classList.add("custom-select-hidden");
 
-    // Sync changes from the original select (if changed by other JS)
+    // Sinkron perubahan dari select asli (kalo diubah sama JS lain)
     select.addEventListener("change", function () {
       var newSelectedOption = select.options[select.selectedIndex];
       triggerText.textContent = newSelectedOption ? newSelectedOption.text : "Select option";
@@ -107,7 +107,7 @@
       });
     });
 
-    // 5. Toggle dropdown open/close
+    // 5. Toggle buka/tutup dropdown
     trigger.addEventListener("click", function (e) {
       e.stopPropagation();
       document.querySelectorAll(".custom-select-wrapper.open").forEach(function (openWrapper) {
@@ -120,32 +120,32 @@
   }
 
   /**
-   * Convert all eligible selects on the page.
+   * Convert semua select yang eligible di halaman.
    */
   function convertAll() {
     document.querySelectorAll("select.form-control").forEach(convertSelect);
   }
 
-  // Initial conversion — runs as soon as possible
+  // Convert awal — jalan secepetnya
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", convertAll);
   } else {
-    // DOM already parsed (e.g. script loaded dynamically)
+    // DOM udah ready (e.g. script loaded dinamis)
     convertAll();
   }
 
-  // MutationObserver — catch select elements added dynamically by module scripts
+  // MutationObserver — tangkep select elements yang ditambahin dinamis sama module scripts
   var observer = new MutationObserver(function (mutations) {
     mutations.forEach(function (mutation) {
       mutation.addedNodes.forEach(function (node) {
         if (node.nodeType !== Node.ELEMENT_NODE) return;
 
-        // The node itself is a select
+        // Node-nya sendiri adalah select
         if (node.tagName === "SELECT") {
           convertSelect(node);
         }
 
-        // The node contains selects
+        // Node-nya berisi select-select
         node.querySelectorAll && node.querySelectorAll("select.form-control").forEach(convertSelect);
       });
     });
@@ -153,7 +153,7 @@
 
   observer.observe(document.body, { childList: true, subtree: true });
 
-  // Close dropdown when clicking outside
+  // Tutup dropdown pas klik di luar
   document.addEventListener("click", function () {
     document.querySelectorAll(".custom-select-wrapper.open").forEach(function (wrapper) {
       wrapper.classList.remove("open");

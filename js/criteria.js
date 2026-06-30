@@ -1,4 +1,4 @@
-// criteria.js
+// criteria.js — CRUD kriteria
 import { appStorage } from './storage.js';
 import { App } from './main.js';
 import { Icons, el } from './utils.js';
@@ -57,7 +57,7 @@ export const CriteriaModule = {
       if (c) {
         title.textContent = 'Edit Kriteria';
         form.code.value = c.code;
-        form.code.readOnly = true; // Prevent changing code
+        form.code.readOnly = true; // Biar ga bisa ubah code
         form.criteriaName.value = c.name;
         form.description.value = c.description;
         form.type.value = c.type;
@@ -66,7 +66,7 @@ export const CriteriaModule = {
       title.textContent = 'Tambah Kriteria';
       form.reset();
       form.code.readOnly = false;
-      // Find the highest existing code number to avoid duplicates after deletions
+      // Cari nomor code tertinggi biar ga duplikat setelah ada delete
       const maxNum = this.data.reduce((max, c) => {
         const num = parseInt(c.code.replace(/\D/g, ''), 10);
         return Math.max(max, isNaN(num) ? 0 : num);
@@ -96,7 +96,7 @@ export const CriteriaModule = {
     if (isNew) {
       appStorage.create('criteria', item);
       
-      // Add default weight 0
+      // Tambahin bobot default 0
       let weights = appStorage.get('weights');
       weights.admin[item.code] = 0;
       weights.umkm[item.code] = 0;
@@ -119,16 +119,16 @@ export const CriteriaModule = {
     if (!c) return;
     if (!confirm(`Hapus kriteria "${c.name}" (${code})? Data bobot & nilai terkait akan dihapus.`)) return;
 
-    // Remove from criteria list
+    // Hapus dari list kriteria
     appStorage.delete('criteria', code, 'code');
 
-    // Remove from weights (both admin & umkm)
+    // Hapus dari weights (admin & umkm)
     const weights = appStorage.get('weights') || {};
     if (weights.admin) delete weights.admin[code];
     if (weights.umkm)  delete weights.umkm[code];
     appStorage.set('weights', weights);
 
-    // Remove from values matrix for every influencer
+    // Hapus dari values matrix buat semua influencer
     const values = appStorage.get('values') || {};
     Object.keys(values).forEach(infId => {
       if (values[infId] && values[infId][code] !== undefined) {

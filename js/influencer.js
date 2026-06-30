@@ -1,4 +1,4 @@
-// influencer.js
+// influencer.js — CRUD data influencer
 import { appStorage } from './storage.js';
 import { App } from './main.js';
 import { Icons, formatNumber, formatPercent, el, sanitizeHTML } from './utils.js';
@@ -36,12 +36,12 @@ export const InfluencerModule = {
       addBtn.addEventListener('click', () => this.openModal());
     }
 
-    // Modal close
+    // Tutup modal
     document.querySelectorAll('.modal-close, .btn-cancel').forEach(btn => {
       btn.addEventListener('click', () => this.closeModal());
     });
 
-    // Form submit
+    // Submit form
     const form = document.getElementById('influencer-form');
     if (form) {
       form.addEventListener('submit', (e) => this.saveInfluencer(e));
@@ -103,7 +103,7 @@ export const InfluencerModule = {
     const thead = document.getElementById('table-header');
     if (!tbody || !thead) return;
 
-    // Update headers for sort icons
+    // Update header buat sort icons
     thead.querySelectorAll('th.sortable').forEach(th => {
       const field = th.dataset.sort;
       th.classList.remove('active');
@@ -113,11 +113,11 @@ export const InfluencerModule = {
         icon = this.currentSort.dir === 'asc' ? Icons['sort-asc'] : Icons['sort-desc'];
       }
       th.querySelector('.sort-icon').innerHTML = icon;
-      // Attach event only once (handled via attribute check or inline onclick in HTML, but let's do it cleanly)
+      // Attach event sekali aja (handled via attribute check atau inline onclick di HTML, tapi biar clean)
       th.onclick = () => this.handleSort(field);
     });
 
-    // Pagination logic
+    // Logika pagination
     const start = (this.currentPage - 1) * this.itemsPerPage;
     const paginated = this.filteredData.slice(start, start + this.itemsPerPage);
 
@@ -184,7 +184,7 @@ export const InfluencerModule = {
     } else {
       title.textContent = 'Tambah Influencer';
       form.reset();
-      // Find the highest existing ID number to avoid duplicates after deletions
+      // Cari nomor ID tertinggi biar ga duplikat setelah ada delete
       const maxNum = this.data.reduce((max, inf) => {
         const num = parseInt(inf.id.replace(/\D/g, ''), 10);
         return Math.max(max, isNaN(num) ? 0 : num);
@@ -211,7 +211,7 @@ export const InfluencerModule = {
       platform: form.platform.value,
       followers: parseInt(form.followers.value, 10),
       category: form.category.value,
-      // Keep existing values or set defaults
+      // Keep nilai existing atau set default
       engagement: isNew ? 5.0 : this.data.find(i => i.id === form.infId.value).engagement,
       targetAudience: isNew ? 7 : this.data.find(i => i.id === form.infId.value).targetAudience,
       postingFreq: isNew ? 5 : this.data.find(i => i.id === form.infId.value).postingFreq,
@@ -223,7 +223,7 @@ export const InfluencerModule = {
     if (isNew) {
       appStorage.create('influencers', item);
       
-      // Initialize values matrix for SAW
+      // Initialize values matrix buat SAW
       const values = appStorage.get('values') || {};
       values[item.id] = {};
       const criteria = appStorage.getAll('criteria');
@@ -244,7 +244,7 @@ export const InfluencerModule = {
     } else {
       appStorage.update('influencers', item.id, item);
       
-      // Update C3 (followers) in values matrix if followers count changed
+      // Update C3 (followers) di values matrix kalo followers berubah
       const values = appStorage.get('values') || {};
       if (values[item.id]) {
         values[item.id]['C3'] = item.followers;
@@ -263,7 +263,7 @@ export const InfluencerModule = {
     if (confirm('Yakin ingin menghapus influencer ini?')) {
       appStorage.delete('influencers', id);
       
-      // Also delete from values matrix
+      // Hapus juga dari values matrix
       let values = appStorage.get('values');
       if (values[id]) {
         delete values[id];
@@ -281,5 +281,5 @@ export const InfluencerModule = {
   }
 };
 
-// Export for inline event handlers
+// Export buat inline event handlers
 window.influencerModule = InfluencerModule;

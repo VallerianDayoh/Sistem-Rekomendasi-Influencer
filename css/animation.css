@@ -1,6 +1,6 @@
 /* animation.css */
 
-/* Consent Banner */
+/* Consent Banner — banner cookie/consent */
 .cookie-banner {
   position: fixed;
   bottom: 0;
@@ -17,7 +17,7 @@
   flex-wrap: wrap;
 }
 
-/* Toasts */
+/* Toasts — notifikasi popup */
 #toast-container {
   position: fixed;
   bottom: var(--spacing-lg);
@@ -51,7 +51,7 @@
   animation: fadeOut 0.3s ease forwards;
 }
 
-/* Loading Overlay */
+/* Loading Overlay — overlay loading */
 #loading-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
@@ -80,7 +80,7 @@
   animation: spin 1s linear infinite;
 }
 
-/* Animations */
+/* Animations — animasi-animasi */
 @keyframes slideUpFade {
   from {
     transform: translateY(20px);
@@ -101,7 +101,7 @@
   to { transform: rotate(360deg); }
 }
 
-/* Page Transitions */
+/* Page Transitions — transisi halaman */
 .fade-in {
   animation: fadeIn 0.4s ease forwards;
 }
@@ -111,7 +111,7 @@
   to { opacity: 1; }
 }
 
-/* Weight Bar Animation */
+/* Weight Bar Animation — animasi bar bobot */
 .weight-bar-container {
   height: 8px;
   background-color: var(--color-hairline);

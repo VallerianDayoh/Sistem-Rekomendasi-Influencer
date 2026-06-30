@@ -1,11 +1,11 @@
-// storage.js
+// storage.js — wrapper localStorage
 const PREFIX = 'app_influencer_spk_';
 
-// Bump this version whenever DUMMY_* data changes to force a localStorage re-seed
+// Naikin version ini tiap data DUMMY_* berubah biar localStorage ke-re-seed
 const DATA_VERSION = 'v2.4';
 
-// Dummy Initial Data (exported for landing page preview & re-initialization)
-// Scores are tuned so each weight preset surfaces a different top recommendation:
+// Data dummy awal (di-export buat preview landing page & re-init)
+// Score di-setting supaya tiap preset bobot ngasih rekomendasi top yang beda:
 // equal → Raffi | engagement → Fadil | audience → Raffi | balanced → Deddy | default → Tasya
 export const DUMMY_INFLUENCERS = [
   { id: 'I01', name: 'Raffi Ahmad', username: '@raffinagita1717', platform: 'Instagram', followers: 7500000, engagement: 7.0, targetAudience: 10, contentCategory: 7, category: 'Lifestyle', postingFreq: 8, history: 9, picture: '../assets/images/placeholder.svg' },
@@ -39,7 +39,7 @@ export const DUMMY_CRITERIA = [
   { code: 'C6', name: 'Collaboration History', description: 'Riwayat kerjasama (1-10)', type: 'Benefit' }
 ];
 
-// Default weights aligned with Tabel 2.3 in sistem brief.md
+// Bobot default sesuai Tabel 2.3 di sistem brief.md
 // C1=35, C2=25, C3=15, C4=10, C5=10, C6=5 (total = 100)
 export const DUMMY_WEIGHTS = {
   admin: { 'C1': 35, 'C2': 25, 'C3': 15, 'C4': 10, 'C5': 10, 'C6': 5 },
@@ -53,7 +53,7 @@ class Storage {
 
   _getKey(key) { return PREFIX + key; }
 
-  // Re-derive the SAW values matrix from the current dummy influencer list
+  // Re-derive matrix nilai SAW dari list dummy influencer
   _seedValues() {
     const values = {};
     DUMMY_INFLUENCERS.forEach(inf => {
@@ -72,9 +72,9 @@ class Storage {
   initData() {
     const storedVersion = this.get('dataVersion');
 
-    // Force a full re-seed whenever the code-side DATA_VERSION changes so that
-    // updates to DUMMY_INFLUENCERS / DUMMY_CRITERIA / DUMMY_WEIGHTS are reflected
-    // in the UI instead of being masked by stale localStorage.
+    // Force re-seed penuh tiap DATA_VERSION di code berubah supaya
+    // update di DUMMY_INFLUENCERS / DUMMY_CRITERIA / DUMMY_WEIGHTS ke-reflek
+    // di UI, bukan ketutup sama localStorage yang stale.
     if (storedVersion !== DATA_VERSION) {
       this.set('influencers', DUMMY_INFLUENCERS);
       this.set('criteria', DUMMY_CRITERIA);
@@ -84,14 +84,14 @@ class Storage {
       this.set('dataVersion', DATA_VERSION);
     }
 
-    // Non-destructive: only seed these if they have never been created
+    // Non-destructive: cuma seed ini kalo belum pernah ada
     if (!localStorage.getItem(this._getKey('activity'))) {
       this.set('activity', [
         { time: new Date().toISOString(), icon: 'grid', text: 'System initialized' }
       ]);
     }
     if (!localStorage.getItem(this._getKey('history'))) {
-      this.set('history', []); // SAW calculation history
+      this.set('history', []); // history perhitungan SAW
     }
   }
 
@@ -104,7 +104,7 @@ class Storage {
     localStorage.setItem(this._getKey(key), JSON.stringify(value));
   }
 
-  // --- CRUD for lists ---
+  // --- CRUD buat list ---
   getAll(key) { return this.get(key) || []; }
 
   getById(key, id, idField = 'id') {
@@ -133,16 +133,16 @@ class Storage {
     this.set(key, list);
   }
 
-  // --- Activity Log ---
+  // --- Activity Log — log aktivitas ---
   logActivity(icon, text) {
     const activity = this.getAll('activity');
     activity.unshift({ time: new Date().toISOString(), icon, text });
-    if (activity.length > 20) activity.pop(); // Keep last 20
+    if (activity.length > 20) activity.pop(); // Simpen 20 terakhir aja
     this.set('activity', activity);
   }
 
-  // --- Campaign Brief (PBI-04) ---
-  // Stored as a single object keyed by 'brief' with optional role scoping.
+  // --- Campaign Brief (PBI-04) — brief kampanye ---
+  // Disimpan sebagai single object di-key 'brief' dengan optional role scoping.
   saveBrief(role, briefData) {
     const all = this.get('briefs') || {};
     all[role] = { ...briefData, updatedAt: new Date().toISOString() };

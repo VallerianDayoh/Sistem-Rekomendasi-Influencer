@@ -1,4 +1,4 @@
-// dashboard.js
+// dashboard.js — modul dashboard
 import { appStorage } from './storage.js';
 import { Auth } from './auth.js';
 import { Icons, formatNumber, el } from './utils.js';
@@ -22,12 +22,12 @@ export const DashboardModule = {
     const criteria = appStorage.getAll('criteria');
     const history = appStorage.getAll('history');
     
-    // Stats
+    // Stats — statistik
     this.setCount('stat-influencers', influencers.length);
     this.setCount('stat-criteria', criteria.length);
     this.setCount('stat-calculations', history.length);
 
-    // Top Influencer
+    // Top Influencer — influencer top
     let topName = '-';
     let topFollowers = '-';
     let avatar = '../assets/images/placeholder.svg';
@@ -44,7 +44,7 @@ export const DashboardModule = {
     const topFoll = document.getElementById('stat-top-followers');
     if (topFoll) topFoll.textContent = topFollowers;
 
-    // Activity Feed
+    // Activity Feed — feed aktivitas
     this.renderActivity();
   },
 
@@ -55,9 +55,9 @@ export const DashboardModule = {
     this.setCount('stat-influencers', influencers.length);
     this.setCount('stat-calculations', history.length);
 
-    // Top Recommendation Hero Card is handled by inline script in umkm/dashboard.html
+    // Top Recommendation Hero Card dihandle sama inline script di umkm/dashboard.html
 
-    // History List
+    // History List — list riwayat
     this.renderHistoryList(history);
   },
 
@@ -65,7 +65,7 @@ export const DashboardModule = {
     const el = document.getElementById(id);
     if (!el) return;
     
-    // Simple counter animation
+    // Animasi counter sederhana
     let start = 0;
     const duration = 1000;
     const step = timestamp => {

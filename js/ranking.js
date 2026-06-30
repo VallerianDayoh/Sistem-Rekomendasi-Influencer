@@ -1,4 +1,4 @@
-// ranking.js
+// ranking.js — modul ranking & kalkulasi
 import { appStorage } from './storage.js';
 import { App } from './main.js';
 import { Icons, formatNumber, el, sanitizeHTML } from './utils.js';
@@ -14,7 +14,7 @@ export const RankingModule = {
       this.result = SAW.calculate(this.role);
       this.renderTable();
     } else {
-      // Load latest calculation for this role from history
+      // Load kalkulasi terbaru buat role ini dari history
       const history = appStorage.getAll('history').filter(h => h.role === role);
       if (history.length > 0) {
         this.result = history[0].steps;
@@ -68,18 +68,18 @@ export const RankingModule = {
     });
   },
 
-  // Used by calculation.html
+  // Dipake di calculation.html
   runCalculation() {
     App.showLoading();
     setTimeout(() => {
       this.result = SAW.calculate('admin');
 
-      // Render steps
+      // Render steps — langkah-langkah
       this.renderStepMatrix('matrix-decision', this.result.decisionMatrix);
       this.renderStepMatrix('matrix-normalization', this.result.normalizationMatrix);
       this.renderStepMatrix('matrix-weighted', this.result.weightedMatrix);
 
-      // Render final ranking
+      // Render ranking final
       this.renderTable();
 
       document.getElementById('calculation-results').style.display = 'block';
@@ -119,9 +119,9 @@ export const RankingModule = {
     container.innerHTML = html;
   },
 
-  // UMKM Detail View
+  // UMKM Detail View — tampilan detail UMKM
   loadDetailView(historyIndex) {
-    // Filter history by role so UMKM detail only shows UMKM calculations
+    // Filter history by role biar UMKM detail cuma tampil kalkulasi UMKM
     const history = appStorage.getAll('history').filter(h => h.role === this.role);
     if (!history[historyIndex]) {
       App.showToast('Data tidak ditemukan', 'error');
@@ -139,7 +139,7 @@ export const RankingModule = {
     this.renderStepMatrix('matrix-normalization', this.result.normalizationMatrix);
     this.renderStepMatrix('matrix-weighted', this.result.weightedMatrix);
 
-    // Preference values
+    // Preference values — nilai preferensi
     const prefContainer = document.getElementById('matrix-preference');
     if (prefContainer) {
       let html = `<div class="table-container"><table><thead><tr><th>Influencer</th><th>Vi (Total)</th></tr></thead><tbody>`;

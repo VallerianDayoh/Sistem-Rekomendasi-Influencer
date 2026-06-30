@@ -32,7 +32,7 @@
           <div class="content-container text-heavy">
             <p class="t-body text-muted mb-lg">Pilih preset untuk memulai cepat, atau atur sendiri. <strong>Auto-balance</strong> akan menjaga total tetap 100% secara otomatis.</p>
 
-            <!-- Promotion Brief form (PBI-04: kategori produk & target audiens) -->
+            <!-- Promotion Brief form (PBI-04: kategori produk & target audiens) — form brief kampanye -->
             <div class="dashboard-card brief-card mb-lg">
               <div class="brief-header">
                 <div class="brief-icon">
@@ -97,7 +97,7 @@
               </form>
             </div>
 
-            <!-- Quick-start presets -->
+            <!-- Quick-start presets — preset cepet -->
             <div class="presets-section">
               <div class="presets-label">Mulai Cepat</div>
               <div class="presets-grid">
@@ -132,7 +132,7 @@
               </div>
             </div>
 
-            <!-- Total weight + auto-balance toggle -->
+            <!-- Total weight + auto-balance toggle — total bobot + toggle auto-balance -->
             <div class="dashboard-card mb-lg" style="border-radius:var(--rounded-lg);background:var(--color-canvas);padding:var(--spacing-md)">
               <div class="flex justify-between items-center mb-xs">
                 <div>
@@ -202,6 +202,14 @@
       briefSaved.hidden = false;
       App.showToast('Brief kampanye tersimpan', 'success');
     });
+
+    // Real-time: when goal changes, auto-adjust weights immediately
+    const goalSelect = document.getElementById('brief-goal');
+    if (goalSelect) {
+      goalSelect.addEventListener('change', () => {
+        WeightModule.applyBriefPreset(goalSelect.value);
+      });
+    }
   </script>
     <script src="../js/custom-dropdown.js"></script>
 </body>

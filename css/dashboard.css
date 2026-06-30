@@ -1,6 +1,6 @@
 /* dashboard.css */
 
-/* Quick Action Cards */
+/* Quick Action Cards — tombol aksi cepet */
 .quick-actions {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -43,7 +43,7 @@
 .qa-label { font-size: 14px; font-weight: 600; }
 .qa-desc  { font-size: 12px; color: var(--color-ink-muted-48); }
 
-/* Top Recommendation Hero (UMKM) */
+/* Top Recommendation Hero (UMKM) — kartu rekomendasi utama */
 .top-rec-card {
   background: linear-gradient(135deg, var(--color-primary) 0%, #0052a3 100%);
   border-radius: var(--rounded-lg);
@@ -71,7 +71,7 @@
   .top-rec-card { flex-direction: column; text-align: center; }
 }
 
-/* Stat Cards */
+/* Stat Cards — kartu statistik */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -105,7 +105,7 @@
   letter-spacing: -0.374px;
 }
 
-/* Dashboard Sections */
+/* Dashboard Sections — grid layout dashboard */
 .dashboard-grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -131,7 +131,7 @@
   margin-bottom: var(--spacing-lg);
 }
 
-/* Activity Feed */
+/* Activity Feed — feed aktivitas terbaru */
 .activity-list {
   display: flex;
   flex-direction: column;
@@ -171,7 +171,7 @@
   color: var(--color-ink-muted-48);
 }
 
-/* Top Influencer Highlight */
+/* Top Influencer Highlight — sorot influencer top */
 .influencer-highlight {
   display: flex;
   flex-direction: column;
@@ -190,6 +190,7 @@
 
 /* =====================================================
    Promotion Brief (PBI-04) — UMKM Weights page
+   Kartu brief kampanye promosi
    ===================================================== */
 .brief-card {
   background: var(--color-canvas);

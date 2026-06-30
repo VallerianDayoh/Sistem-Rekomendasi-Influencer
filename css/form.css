@@ -1,5 +1,5 @@
 /* form.css */
-/* Buttons */
+/* Buttons — semua tombol */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -84,7 +84,7 @@
   padding: 7px 15px; /* offset border */
 }
 
-/* Inputs */
+/* Inputs — form input */
 .form-group {
   margin-bottom: var(--spacing-lg);
   display: flex;
@@ -169,7 +169,7 @@ select.form-control:disabled {
   cursor: not-allowed;
   opacity: 0.6;
 }
-/* Selected option text appears with normal weight (not the muted placeholder) */
+/* Selected option text tampil normal (bukan muted kayak placeholder) */
 select.form-control option {
   font-size: 15px;
   padding: 8px;
@@ -194,7 +194,7 @@ select.form-control option[value=""] {
   cursor: pointer;
 }
 
-/* Range Slider */
+/* Range Slider — slider buat atur nilai */
 .slider-container {
   display: flex;
   align-items: center;
@@ -222,9 +222,9 @@ input[type="range"]::-webkit-slider-thumb {
   cursor: pointer;
 }
 
-/* ── Weight / Priority Page ────────────────────────────────────────────── */
+/* ── Weight / Priority Page — halaman atur bobot ── */
 
-/* Presets */
+/* Presets — template preset bobot */
 .presets-section { margin-bottom: var(--spacing-lg); }
 .presets-label {
   font-size: 13px;
@@ -263,7 +263,7 @@ input[type="range"]::-webkit-slider-thumb {
 .preset-name { font-size: 14px; font-weight: 600; color: var(--color-ink); }
 .preset-desc { font-size: 12px; color: var(--color-ink-muted-48); margin-top: 2px; }
 
-/* Auto-balance toggle */
+/* Auto-balance toggle — toggle auto-balance */
 .auto-balance-toggle {
   display: inline-flex;
   align-items: center;
@@ -297,18 +297,18 @@ input[type="range"]::-webkit-slider-thumb {
 .auto-balance-toggle input:checked + .toggle-switch::after { transform: translateX(16px); }
 .toggle-label { font-size: 13px; font-weight: 500; color: var(--color-ink); }
 
-/* Total card status text */
+/* Total card status text — teks status total bobot */
 .weight-status-success { color: #1a7a1a; font-weight: 500; }
 .weight-status-warning { color: #b8860b; font-weight: 500; }
 .weight-status-error { color: var(--color-red, #d93025); font-weight: 500; }
 
-/* Normalize button row */
+/* Normalize button row — baris tombol normalize */
 .normalize-row {
   margin-top: var(--spacing-sm);
   justify-content: center;
 }
 
-/* Weight card */
+/* Weight card — card buat tiap kriteria */
 .weight-card {
   background: var(--color-canvas);
   border: 1px solid var(--color-hairline);
@@ -361,7 +361,7 @@ input[type="range"]::-webkit-slider-thumb {
 .lock-btn.locked { border-color: var(--color-primary); background: rgba(0,102,204,0.06); color: var(--color-primary); }
 .lock-btn svg { width: 16px; height: 16px; stroke-width: 2.2; }
 
-/* Slider row */
+/* Slider row — baris slider */
 .weight-slider-row {
   display: flex;
   align-items: center;
@@ -380,7 +380,7 @@ input[type="range"]::-webkit-slider-thumb {
   cursor: not-allowed;
 }
 
-/* Priority visual bar */
+/* Priority visual bar — bar visual prioritas */
 .weight-priority-bar {
   height: 6px;
   background: var(--color-hairline);
@@ -398,14 +398,14 @@ input[type="range"]::-webkit-slider-thumb {
   background: linear-gradient(90deg, var(--color-ink-muted-48), #999);
 }
 
-/* Responsive */
+/* Responsive — tampilan mobile */
 @media (max-width: 640px) {
   .presets-grid { grid-template-columns: 1fr 1fr; }
   .weight-card-header { flex-direction: column; }
   .weight-card-controls { align-self: flex-end; }
 }
 
-/* Modal */
+/* Modal — popup overlay */
 .modal-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
@@ -455,7 +455,7 @@ input[type="range"]::-webkit-slider-thumb {
   margin-top: var(--spacing-xl);
 }
 
-/* Custom Dropdown (JS-driven) */
+/* Custom Dropdown (JS-driven) — dropdown custom pake JS */
 .custom-select-hidden {
   display: none !important;
 }

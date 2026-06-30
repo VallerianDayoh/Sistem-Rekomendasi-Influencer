@@ -1,6 +1,6 @@
-// utils.js
+// utils.js — helper & utility functions
 
-// --- Icons (Inline SVG with aria-hidden for accessibility) ---
+// --- Icons (Inline SVG sama aria-hidden buat accessibility) ---
 export const Icons = {
   dashboard: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>`,
   people: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
@@ -35,7 +35,7 @@ export const Icons = {
   'alert-circle': `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`,
 };
 
-// --- Formatters ---
+// --- Formatters — format angka & tanggal ---
 export function formatNumber(num) {
   if (num === null || num === undefined) return '-';
   if (num >= 1000000) {
@@ -61,7 +61,7 @@ export function formatDate(dateStr) {
   return formatter.format(date);
 }
 
-// --- Utilities ---
+// --- Utilities — helper umum ---
 export function sanitizeHTML(str) {
   const div = document.createElement('div');
   div.textContent = str;
@@ -80,10 +80,10 @@ export function debounce(func, wait) {
   };
 }
 
-// Simple avatar generator (initials) - fallback if placeholder image not found
+// Generator avatar sederhana (inisial) - fallback kalo gambar placeholder ga ketemu
 export function generateAvatarSvg(name) {
   const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-  // Simple hash for color
+  // Hash sederhana buat warna
   let hash = 0;
   for (let i = 0; i < name.length; i++) {
     hash = name.charCodeAt(i) + ((hash << 5) - hash);
@@ -95,7 +95,7 @@ export function generateAvatarSvg(name) {
   return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" fill="${encodeURIComponent(bg)}"/><text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" fill="${encodeURIComponent(color)}" font-family="sans-serif" font-weight="bold" font-size="16">${initials}</text></svg>`;
 }
 
-// --- DOM Helpers ---
+// --- DOM Helpers — helper DOM ---
 export function el(tag, className = '', text = '') {
   const element = document.createElement(tag);
   if (className) element.className = className;

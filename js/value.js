@@ -1,4 +1,4 @@
-// value.js
+// value.js — edit nilai alternatif
 import { appStorage } from './storage.js';
 import { App } from './main.js';
 import { el } from './utils.js';
@@ -21,13 +21,13 @@ export const ValueModule = {
     const tbody = document.getElementById('table-body');
     if (!thead || !tbody) return;
 
-    // Render Headers
+    // Render Headers — header tabel
     thead.innerHTML = `<th>ID</th><th>Influencer</th>`;
     this.criteria.forEach(c => {
       thead.innerHTML += `<th title="${c.name}">${c.code}</th>`;
     });
 
-    // Render Body
+    // Render Body — body tabel
     tbody.innerHTML = '';
     this.influencers.forEach(inf => {
       const tr = el('tr');
@@ -47,7 +47,7 @@ export const ValueModule = {
       tbody.appendChild(tr);
     });
 
-    // Attach Blur events for auto-save
+    // Attach event Blur buat auto-save
     tbody.querySelectorAll('input').forEach(input => {
       input.addEventListener('blur', (e) => this.saveValue(e.target));
     });
@@ -63,7 +63,7 @@ export const ValueModule = {
 
     appStorage.set('values', this.values);
 
-    // Sync back to influencer record for known criteria-to-field mappings
+    // Sinkron balik ke record influencer buat mapping criteria-to-field
     const fieldMap = {
       'C1': 'engagement',
       'C2': 'targetAudience',
