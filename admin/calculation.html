@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perhitungan SAW — Influencer SPK</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/table.css">
+  <link rel="stylesheet" href="../css/form.css">
+  <link rel="stylesheet" href="../css/animation.css">
+</head>
+<body class="app-body fade-in">
+
+  <nav class="global-nav"></nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <div class="app-layout">
+      <aside class="sidebar"><nav class="sidebar-nav"></nav></aside>
+
+      <main class="main-content" id="main-content">
+        <header class="page-header">
+          <div class="page-header-title">Perhitungan Metode SAW</div>
+          <div class="page-header-actions">
+            <button class="btn btn-primary" onclick="window.rankingModule.runCalculation()">Jalankan Perhitungan</button>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <div class="content-container">
+
+            <!-- Empty state -->
+            <div id="empty-state" class="dashboard-card text-center" style="padding: 80px 20px; border-radius: var(--rounded-lg); background: var(--color-canvas);">
+              <h2 class="t-display-md mb-sm">Siap Menghitung</h2>
+              <p class="t-body text-muted mb-lg">Klik tombol <strong>Jalankan Perhitungan</strong> di kanan atas untuk memulai proses SAW.</p>
+            </div>
+
+            <!-- Results (hidden until calculated) -->
+            <div id="calculation-results" style="display:none">
+
+              <div class="dashboard-card mb-xl" style="background:var(--color-canvas);">
+                <h2 class="t-body-strong mb-xs">1. Decision Matrix (X)</h2>
+                <p class="t-caption text-muted mb-md">Matriks keputusan berdasarkan data awal nilai kriteria setiap influencer.</p>
+                <div id="matrix-decision"></div>
+              </div>
+
+              <div class="dashboard-card mb-xl" style="background:var(--color-canvas);">
+                <h2 class="t-body-strong mb-xs">2. Normalization Matrix (R)</h2>
+                <p class="t-caption text-muted mb-md">Normalisasi menggunakan rumus <code>Rij = Xij / Max(Xj)</code> untuk atribut Benefit.</p>
+                <div id="matrix-normalization"></div>
+              </div>
+
+              <div class="dashboard-card mb-xl" style="background:var(--color-canvas);">
+                <h2 class="t-body-strong mb-xs">3. Weighted Matrix (Y)</h2>
+                <p class="t-caption text-muted mb-md">Hasil perkalian matriks normalisasi dengan bobot kriteria.</p>
+                <div id="matrix-weighted"></div>
+              </div>
+
+              <div class="dashboard-card mb-xl" style="background:var(--color-canvas);">
+                <h2 class="t-body-strong mb-xs">4. Hasil Ranking (Vi)</h2>
+                <p class="t-caption text-muted mb-md">Influencer diurutkan berdasarkan nilai preferensi <code>Vi = Σ(Wj × Rij)</code>.</p>
+                <div class="table-container">
+                  <div class="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Rank</th><th>Influencer</th><th>Platform</th>
+                        <th>Followers</th><th>Nilai (Vi)</th><th>Status</th><th>Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="table-body"></tbody>
+                  </table>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import '../js/main.js';
+    import { Auth } from '../js/auth.js';
+    import { RankingModule } from '../js/ranking.js';
+    Auth.requireAuth('admin');
+    RankingModule.init(false, 'admin');
+  </script>
+</body>
+</html>

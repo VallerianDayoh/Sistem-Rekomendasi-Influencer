@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Perhitungan — Influencer SPK</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/table.css">
+  <link rel="stylesheet" href="../css/form.css">
+  <link rel="stylesheet" href="../css/animation.css">
+</head>
+<body class="app-body fade-in">
+
+  <nav class="global-nav"></nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <div class="app-layout">
+      <aside class="sidebar"><nav class="sidebar-nav"></nav></aside>
+
+      <main class="main-content" id="main-content">
+        <header class="page-header">
+          <div class="page-header-title">Detail Perhitungan Transparan</div>
+          <div class="page-header-actions">
+            <a href="recommendation.html" class="btn btn-secondary">‹ Kembali</a>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <div class="content-container">
+
+            <div class="dashboard-card mb-xl" style="background:var(--color-canvas)">
+              <h2 class="t-body-strong mb-xs">1. Decision Matrix (X)</h2>
+              <p class="t-caption text-muted mb-md">Matriks keputusan berdasarkan nilai kriteria awal setiap influencer.</p>
+              <div id="matrix-decision"></div>
+            </div>
+
+            <div class="dashboard-card mb-xl" style="background:var(--color-canvas)">
+              <h2 class="t-body-strong mb-xs">2. Normalization Matrix (R)</h2>
+              <p class="t-caption text-muted mb-md">Normalisasi menggunakan rumus <code>Rij = Xij / Max(Xj)</code> untuk kriteria Benefit.</p>
+              <div id="matrix-normalization"></div>
+            </div>
+
+            <div class="dashboard-card mb-xl" style="background:var(--color-canvas)">
+              <h2 class="t-body-strong mb-xs">3. Weighted Matrix (Y)</h2>
+              <p class="t-caption text-muted mb-md">Hasil perkalian matriks normalisasi dengan bobot kriteria UMKM.</p>
+              <div id="matrix-weighted"></div>
+            </div>
+
+            <div class="dashboard-card mb-xl" style="background:var(--color-canvas)">
+              <h2 class="t-body-strong mb-xs">4. Preference Value (V)</h2>
+              <p class="t-caption text-muted mb-md">Total penjumlahan nilai terbobot <code>Vi = Σ(Wj × Rij)</code> diurutkan tertinggi ke terendah.</p>
+              <div id="matrix-preference"></div>
+            </div>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import '../js/main.js';
+    import { Auth } from '../js/auth.js';
+    import { RankingModule } from '../js/ranking.js';
+
+    Auth.requireAuth('umkm');
+    RankingModule.role = 'umkm';
+    const idx = parseInt(new URLSearchParams(window.location.search).get('idx')) || 0;
+    RankingModule.loadDetailView(idx);
+  </script>
+</body>
+</html>

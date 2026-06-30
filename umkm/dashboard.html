@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard UMKM — Influencer SPK</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/form.css">
+  <link rel="stylesheet" href="../css/animation.css">
+  <style>
+  </style>
+</head>
+<body class="app-body fade-in">
+
+  <nav class="global-nav"></nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <div class="app-layout">
+      <aside class="sidebar"><nav class="sidebar-nav"></nav></aside>
+
+      <main class="main-content" id="main-content">
+        <header class="page-header">
+          <div class="page-header-title">Dashboard UMKM</div>
+          <div class="page-header-actions">
+            <a href="weights.html" class="btn btn-primary">Buat Rekomendasi Baru</a>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <div class="content-container">
+
+            <!-- Top Recommendation Hero -->
+            <div class="top-rec-card" id="top-rec-card">
+              <img class="top-rec-avatar" id="top-rec-avatar" src="../assets/images/placeholder.svg" alt="Avatar">
+              <div class="top-rec-info">
+                <div class="top-rec-title">Rekomendasi Terbaik Anda</div>
+                <div class="top-rec-name" id="top-rec-name">Belum ada data</div>
+                <div class="top-rec-meta" id="top-rec-meta">Buat rekomendasi pertama Anda sekarang</div>
+                <div style="display:flex;gap:var(--spacing-sm);flex-wrap:wrap">
+                  <a href="recommendation.html" class="btn" style="background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.4)">Lihat Semua Ranking</a>
+                  <a href="detail.html?idx=0" class="btn" style="background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.4)">Detail Perhitungan</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid mb-xl">
+              <div class="stat-card">
+                <div class="stat-title">Database Influencer</div>
+                <div class="stat-value" id="stat-influencers">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-title">Riwayat Rekomendasi</div>
+                <div class="stat-value" id="stat-calculations">0</div>
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <h2 class="t-body-strong mb-md">Menu Utama</h2>
+            <div class="quick-actions mb-xl">
+
+              <a href="influencers.html" class="quick-action-card">
+                <div class="qa-icon qa-icon-blue">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div class="qa-label">Database Influencer</div>
+                <div class="qa-desc">Jelajahi data influencer yang tersedia</div>
+              </a>
+
+              <a href="weights.html" class="quick-action-card">
+                <div class="qa-icon qa-icon-orange">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                </div>
+                <div class="qa-label">Atur Prioritas</div>
+                <div class="qa-desc">Sesuaikan bobot kriteria kampanye Anda</div>
+              </a>
+
+              <a href="recommendation.html" class="quick-action-card">
+                <div class="qa-icon qa-icon-green">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <div class="qa-label">Hasil Rekomendasi</div>
+                <div class="qa-desc">Lihat ranking influencer terbaik</div>
+              </a>
+
+              <a href="detail.html?idx=0" class="quick-action-card">
+                <div class="qa-icon qa-icon-purple">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="16" y1="18" x2="16.01" y2="18"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="12" y1="18" x2="12.01" y2="18"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="8" y1="18" x2="8.01" y2="18"/></svg>
+                </div>
+                <div class="qa-label">Detail Perhitungan</div>
+                <div class="qa-desc">Transparansi proses SAW step-by-step</div>
+              </a>
+
+            </div>
+
+            <!-- History List -->
+            <div class="dashboard-card">
+              <div class="dashboard-card-header">
+                <h2 class="t-body-strong">Riwayat Perhitungan</h2>
+                <a href="recommendation.html" class="text-link t-caption">Lihat Semua</a>
+              </div>
+              <div class="activity-list" id="history-list"></div>
+            </div>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import '../js/main.js';
+    import { Auth } from '../js/auth.js';
+    import { DashboardModule } from '../js/dashboard.js';
+
+    Auth.requireAuth('umkm');
+    DashboardModule.init();
+  </script>
+</body>
+</html>

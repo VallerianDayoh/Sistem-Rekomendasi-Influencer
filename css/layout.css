@@ -1,0 +1,375 @@
+/* layout.css — App shell, sidebar, global-nav, responsive collapsing */
+
+/* ── App shell ──────────────────────────────────────────────────────────────── */
+body.app-body {
+  overflow: hidden;
+}
+
+.app-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  flex-direction: column;
+}
+
+/* ── Global nav ─────────────────────────────────────────────────────────────── */
+.global-nav {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(28px) saturate(1.2);
+  -webkit-backdrop-filter: blur(28px) saturate(1.2);
+  color: var(--color-ink);
+  height: 60px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-lg);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  gap: var(--spacing-md);
+  border-bottom: 1px solid rgba(255,255,255,0.7);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.global-nav.scrolled {
+  background: rgba(255,255,255,0.78);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06), 0 6px 28px rgba(0,0,0,0.05);
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--color-ink);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.12px;
+  white-space: nowrap;
+}
+.nav-brand:hover { opacity: 0.7; }
+.nav-brand .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--color-primary);
+  stroke-width: 2;
+}
+
+/* Brand text styling (two-tone accent) */
+.brand-text {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.12px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.brand-accent {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.nav-user-email {
+  font-size: 12px;
+  color: var(--color-body-muted);
+  letter-spacing: -0.12px;
+}
+
+.role-badge {
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--rounded-pill);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* sidebar toggle button inside global-nav */
+.sidebar-toggle-btn {
+  background: none;
+  border: none;
+  color: var(--color-ink);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--rounded-sm);
+  display: flex;
+  align-items: center;
+  transition: background 0.2s;
+}
+.sidebar-toggle-btn:hover  { background: rgba(0,0,0,0.05); }
+.sidebar-toggle-btn:active { transform: scale(0.95); }
+
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: var(--rounded-pill);
+  background: rgba(0,102,204,0.08);
+  color: var(--color-primary) !important;
+  text-decoration: none;
+  border: 1px solid rgba(0,102,204,0.15);
+  transition: background 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+.btn-glass:hover {
+  background: rgba(0,102,204,0.15);
+  border-color: rgba(0,102,204,0.3);
+  opacity: 1 !important;
+}
+
+/* ── Main body area (sidebar + content) ─────────────────────────────────────── */
+.app-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────────────────────── */
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  background-color: var(--color-canvas);
+  border-right: 1px solid var(--color-hairline);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: width 0.25s ease, min-width 0.25s ease, transform 0.25s ease;
+  z-index: 100;
+}
+
+/* Collapsed state (desktop) */
+.sidebar.collapsed {
+  width: 60px;
+  min-width: 60px;
+}
+.sidebar.collapsed .sidebar-label {
+  display: none;
+}
+.sidebar.collapsed .sidebar-link {
+  justify-content: center;
+  padding: var(--spacing-sm);
+}
+.sidebar.collapsed .sidebar-footer .sidebar-link {
+  justify-content: center;
+  padding: var(--spacing-sm);
+}
+
+/* Overlay for mobile */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 99;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.sidebar-overlay.active {
+  opacity: 1;
+}
+
+/* Nav items */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-sm);
+  gap: 2px;
+  flex: 1;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 10px var(--spacing-md);
+  border-radius: var(--rounded-sm);
+  color: var(--color-ink-muted-80);
+  font-family: var(--font-family-text);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.224px;
+  transition: background 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sidebar-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-link:hover {
+  background-color: var(--color-canvas-parchment);
+  color: var(--color-ink);
+}
+
+.sidebar-link.active {
+  background-color: rgba(0, 102, 204, 0.08);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.sidebar-link.active .sidebar-icon svg { stroke: var(--color-primary); }
+
+/* Sidebar footer / logout */
+.sidebar-footer {
+  border-top: 1px solid var(--color-hairline);
+  padding: var(--spacing-sm);
+  padding-bottom: var(--spacing-md);
+}
+.sidebar-logout {
+  color: var(--color-ink-muted-48);
+}
+.sidebar-logout:hover {
+  background-color: #fff0f0;
+  color: #d93025;
+}
+
+/* ── Main content area ───────────────────────────────────────────────────────── */
+.main-content {
+  flex: 1;
+  background-color: var(--color-canvas-parchment);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Page sub-header (title + actions) */
+.page-header {
+  background-color: rgba(245, 245, 247, 0.85);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--color-hairline);
+  height: 72px;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-xl);
+  position: sticky;
+  top: 0;
+  z-index: 80;
+}
+
+.page-header-title {
+  font-family: var(--font-family-display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.231px;
+  color: var(--color-ink);
+}
+
+.page-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+/* Page body */
+.page-body {
+  padding: var(--spacing-xl);
+  flex: 1;
+}
+
+.content-container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.content-container.text-heavy {
+  max-width: 980px;
+}
+
+/* Sections / Tiles */
+.section-light {
+  background-color: var(--color-canvas);
+  padding: var(--spacing-section) var(--spacing-xl);
+}
+.section-parchment {
+  background-color: var(--color-canvas-parchment);
+  padding: var(--spacing-section) var(--spacing-xl);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────────── */
+@media (max-width: 833px) {
+  body.app-body { overflow: auto; }
+  .app-shell    { height: auto; }
+  .app-layout   { overflow: visible; }
+  .main-content { overflow: visible; }
+
+  .sidebar {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    height: calc(100vh - 60px);
+    transform: translateX(-100%);
+    z-index: 100;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.12);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-overlay {
+    display: block;
+  }
+  .page-header {
+    position: sticky;
+    top: 60px;
+  }
+  .page-body {
+    padding: var(--spacing-md);
+  }
+  .nav-user-email { display: none; }
+
+  /* Show overlay only when sidebar is open */
+  .sidebar.open ~ .sidebar-overlay,
+  body.sidebar-open .sidebar-overlay {
+    opacity: 1;
+  }
+}
+
+/* ── Print ───────────────────────────────────────────────────────────────────── */
+@media print {
+  .global-nav, .sidebar, .page-header,
+  .sidebar-overlay, .btn, .pagination,
+  .table-toolbar, #toast-container, #loading-overlay {
+    display: none !important;
+  }
+
+  body, .app-shell, .app-layout, .main-content, .content-container {
+    background: #fff !important;
+    color: #000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .table-container { border: none !important; overflow: visible !important; }
+  table { border: 1px solid #000 !important; }
+  th, td { border-bottom: 1px solid #000 !important; color: #000 !important; }
+  th { background-color: #f0f0f0 !important; }
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Influencer — Influencer SPK</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/table.css">
+  <link rel="stylesheet" href="../css/form.css">
+  <link rel="stylesheet" href="../css/animation.css">
+</head>
+<body class="app-body fade-in">
+
+  <nav class="global-nav"></nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <div class="app-layout">
+      <aside class="sidebar"><nav class="sidebar-nav"></nav></aside>
+
+      <main class="main-content" id="main-content">
+        <header class="page-header">
+          <div class="page-header-title">Data Influencer</div>
+          <div class="page-header-actions">
+            <button class="btn btn-primary" id="btn-add">+ Tambah Influencer</button>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <div class="content-container">
+
+            <!-- Toolbar -->
+            <div class="table-toolbar">
+              <div class="table-toolbar-left">
+                <input type="text" id="search-input" class="form-control search-input" placeholder="Cari nama / username…" style="width:280px">
+                <select id="filter-platform" class="form-control" style="width:160px">
+                  <option value="all">Semua Platform</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="YouTube">YouTube</option>
+                  <option value="Twitter">Twitter</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+              <div class="table-scroll">
+              <table>
+                <thead id="table-header">
+                  <tr>
+                    <th class="sortable active" data-sort="id">ID <span class="sort-icon"></span></th>
+                    <th class="sortable" data-sort="name">Influencer <span class="sort-icon"></span></th>
+                    <th class="sortable" data-sort="platform">Platform <span class="sort-icon"></span></th>
+                    <th class="sortable" data-sort="followers">Followers <span class="sort-icon"></span></th>
+                    <th class="sortable" data-sort="category">Kategori <span class="sort-icon"></span></th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+              </table>
+              </div>
+            </div>
+
+            <div class="pagination">
+              <div class="pagination-info" id="page-info"></div>
+              <div class="pagination-controls">
+                <button class="btn btn-utility" id="btn-prev">‹ Prev</button>
+                <button class="btn btn-utility" id="btn-next">Next ›</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Add/Edit -->
+  <div class="modal-overlay" id="modal-form">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="t-body-strong" id="modal-title">Tambah Influencer</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="influencer-form">
+        <input type="hidden" name="infId" id="inf-id">
+        <div class="form-group">
+          <label class="form-label" for="name">Nama</label>
+          <input type="text" name="infName" id="name" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <input type="text" name="username" id="username" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="platform">Platform</label>
+          <select name="platform" id="platform" class="form-control" required>
+            <option value="Instagram">Instagram</option>
+            <option value="TikTok">TikTok</option>
+            <option value="YouTube">YouTube</option>
+            <option value="Twitter">Twitter</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="followers">Followers</label>
+          <input type="number" name="followers" id="followers" class="form-control" min="0" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="category">Kategori Konten</label>
+          <input type="text" name="category" id="category" class="form-control" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-cancel">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import '../js/main.js';
+    import { Auth } from '../js/auth.js';
+    import { InfluencerModule } from '../js/influencer.js';
+    Auth.requireAuth('admin');
+    InfluencerModule.init();
+  </script>
+    <script src="../js/custom-dropdown.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Database Influencer — Influencer SPK</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/table.css">
+  <link rel="stylesheet" href="../css/form.css">
+  <link rel="stylesheet" href="../css/animation.css">
+</head>
+<body class="app-body fade-in">
+
+  <nav class="global-nav"></nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <div class="app-layout">
+      <aside class="sidebar"><nav class="sidebar-nav"></nav></aside>
+
+      <main class="main-content" id="main-content">
+        <header class="page-header">
+          <div class="page-header-title">Database Influencer</div>
+        </header>
+
+        <div class="page-body">
+          <div class="content-container">
+
+            <!-- Toolbar -->
+            <div class="table-toolbar">
+              <div class="table-toolbar-left">
+                <input type="text" id="search-input" class="form-control search-input" placeholder="Cari nama / username…" style="width:260px">
+                <select id="filter-platform" class="form-control" style="width:160px">
+                  <option value="all">Semua Platform</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="YouTube">YouTube</option>
+                  <option value="Twitter">Twitter</option>
+                </select>
+                <select id="filter-category" class="form-control" style="width:180px">
+                  <option value="all">Semua Kategori</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-container">
+              <div class="table-scroll">
+              <table>
+                <thead id="table-header">
+                  <tr>
+                    <th class="sortable active" data-sort="id">ID <span class="sort-icon"></span></th>
+                    <th class="sortable" data-sort="name">Influencer <span class="sort-icon"></span></th>
+                    <th class="sortable" data-sort="platform">Platform <span class="sort-icon"></span></th>
+                    <th class="sortable" data-sort="followers">Followers <span class="sort-icon"></span></th>
+                    <th class="sortable" data-sort="category">Kategori <span class="sort-icon"></span></th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+              </table>
+              </div>
+            </div>
+
+            <div class="pagination">
+              <div class="pagination-info" id="page-info"></div>
+              <div class="pagination-controls">
+                <button class="btn btn-utility" id="btn-prev">‹ Prev</button>
+                <button class="btn btn-utility" id="btn-next">Next ›</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import '../js/main.js';
+    import { Auth } from '../js/auth.js';
+    import { InfluencerModule } from '../js/influencer.js';
+    import { el } from '../js/utils.js';
+    import { Icons } from '../js/utils.js';
+
+    Auth.requireAuth('umkm');
+
+    // Read-only: override action buttons after render
+    const origRender = InfluencerModule.renderTable.bind(InfluencerModule);
+    InfluencerModule.renderTable = function () {
+      origRender();
+      document.querySelectorAll('#table-body tr td:last-child').forEach(cell => {
+        cell.innerHTML = `<button class="btn btn-icon" onclick="alert('Fitur profil akan hadir segera')" title="Lihat Profil">${Icons.eye}</button>`;
+      });
+    };
+
+    InfluencerModule.init();
+
+    // Populate categories dynamically
+    const catSelect = document.getElementById('filter-category');
+    const categories = [...new Set(InfluencerModule.data.map(i => i.category))].sort();
+    categories.forEach(cat => {
+      const opt = el('option');
+      opt.value = cat;
+      opt.textContent = cat;
+      catSelect.appendChild(opt);
+    });
+  </script>
+    <script src="../js/custom-dropdown.js"></script>
+</body>
+</html>

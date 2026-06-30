@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranking — Influencer SPK</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/table.css">
+  <link rel="stylesheet" href="../css/form.css">
+  <link rel="stylesheet" href="../css/animation.css">
+</head>
+<body class="app-body fade-in">
+
+  <nav class="global-nav"></nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <div class="app-layout">
+      <aside class="sidebar"><nav class="sidebar-nav"></nav></aside>
+
+      <main class="main-content" id="main-content">
+        <header class="page-header">
+          <div class="page-header-title">Hasil Ranking Influencer</div>
+          <div class="page-header-actions">
+            <button class="btn btn-secondary" onclick="alert('Export PDF (Dummy)')">Export PDF</button>
+            <button class="btn btn-primary" onclick="window.rankingModule.printResult()">Print Result</button>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <div class="content-container">
+            <div class="table-container">
+              <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Influencer</th>
+                    <th>Platform</th>
+                    <th>Followers</th>
+                    <th>Nilai (Vi)</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+              </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import '../js/main.js';
+    import { Auth } from '../js/auth.js';
+    import { RankingModule } from '../js/ranking.js';
+    Auth.requireAuth('admin');
+    RankingModule.init(false, 'admin');
+  </script>
+</body>
+</html>

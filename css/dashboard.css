@@ -1,0 +1,253 @@
+/* dashboard.css */
+
+/* Quick Action Cards */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+.quick-action-card {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.15s;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+.quick-action-card:hover {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+  transform: translateY(-2px);
+}
+.quick-action-card:active { transform: scale(0.97); }
+.qa-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--rounded-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qa-icon-blue   { background: #e3f0ff; color: var(--color-primary); }
+.qa-icon-green  { background: #e6f9ed; color: #2c9e54; }
+.qa-icon-orange { background: #fff3e0; color: #e08000; }
+.qa-icon-purple { background: #f3e8ff; color: #7c3aed; }
+.qa-icon-teal   { background: #e0f7f4; color: #0e8070; }
+.qa-icon-red    { background: #ffebee; color: #c0392b; }
+.qa-icon-gold   { background: #fffde7; color: #b8860b; }
+.qa-label { font-size: 14px; font-weight: 600; }
+.qa-desc  { font-size: 12px; color: var(--color-ink-muted-48); }
+
+/* Top Recommendation Hero (UMKM) */
+.top-rec-card {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #0052a3 100%);
+  border-radius: var(--rounded-lg);
+  padding: var(--spacing-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  color: white;
+}
+.top-rec-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255,255,255,0.4);
+  flex-shrink: 0;
+}
+.top-rec-info { flex: 1; }
+.top-rec-title { font-size: 12px; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.top-rec-name  { font-size: 24px; font-weight: 600; margin-bottom: 4px; }
+.top-rec-meta  { font-size: 14px; opacity: 0.8; margin-bottom: var(--spacing-md); }
+.top-rec-empty { opacity: 0.7; }
+@media (max-width: 640px) {
+  .top-rec-card { flex-direction: column; text-align: center; }
+}
+
+/* Stat Cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.stat-card {
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.stat-title {
+  font-family: var(--font-family-text);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink-muted-80);
+  letter-spacing: -0.224px;
+}
+
+.stat-value {
+  font-family: var(--font-family-display);
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--color-ink);
+  letter-spacing: -0.374px;
+}
+
+/* Dashboard Sections */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-xl);
+}
+@media (max-width: 1068px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dashboard-card {
+  background-color: var(--color-canvas);
+  border-radius: var(--rounded-lg);
+  padding: var(--spacing-xl);
+  border: 1px solid var(--color-hairline);
+}
+
+.dashboard-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Activity Feed */
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.activity-item {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: flex-start;
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--color-hairline);
+}
+.activity-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.activity-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--rounded-full);
+  background-color: var(--color-canvas-parchment);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.activity-content {
+  display: flex;
+  flex-direction: column;
+}
+.activity-time {
+  font-size: 12px;
+  color: var(--color-ink-muted-48);
+}
+
+/* Top Influencer Highlight */
+.influencer-highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--spacing-sm);
+}
+
+.highlight-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: var(--rounded-sm);
+  object-fit: cover;
+  margin-bottom: var(--spacing-sm);
+}
+
+/* =====================================================
+   Promotion Brief (PBI-04) — UMKM Weights page
+   ===================================================== */
+.brief-card {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--spacing-lg);
+}
+
+.brief-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.brief-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--rounded-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e3f0ff;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+.brief-icon svg { width: 22px; height: 22px; }
+
+.brief-title    { font-size: 17px; font-weight: 600; margin: 0 0 2px; color: var(--color-ink); }
+.brief-subtitle { font-size: 13px; color: var(--color-ink-muted-80); margin: 0; }
+
+.brief-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md) var(--spacing-lg);
+}
+.brief-grid .form-group.full { grid-column: 1 / -1; }
+
+.brief-footer {
+  margin-top: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+}
+
+.brief-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #2c9e54;
+  font-weight: 500;
+}
+
+@media (max-width: 720px) {
+  .brief-grid { grid-template-columns: 1fr; }
+  .brief-header { flex-direction: column; align-items: flex-start; gap: var(--spacing-sm); }
+}

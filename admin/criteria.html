@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Kriteria — Influencer SPK</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/table.css">
+  <link rel="stylesheet" href="../css/form.css">
+  <link rel="stylesheet" href="../css/animation.css">
+</head>
+<body class="app-body fade-in">
+
+  <nav class="global-nav"></nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <div class="app-layout">
+      <aside class="sidebar"><nav class="sidebar-nav"></nav></aside>
+
+      <main class="main-content" id="main-content">
+        <header class="page-header">
+          <div class="page-header-title">Kriteria Penilaian</div>
+          <div class="page-header-actions">
+            <button class="btn btn-primary" id="btn-add">+ Tambah Kriteria</button>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <div class="content-container">
+            <div class="table-container">
+              <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kode</th>
+                    <th>Nama Kriteria</th>
+                    <th>Deskripsi</th>
+                    <th>Jenis</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+              </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal-form">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="t-body-strong" id="modal-title">Tambah Kriteria</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="criteria-form">
+        <div class="form-group">
+          <label class="form-label" for="code">Kode</label>
+          <input type="text" name="code" id="code" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="name">Nama Kriteria</label>
+          <input type="text" name="criteriaName" id="name" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="description">Deskripsi</label>
+          <input type="text" name="description" id="description" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="type">Jenis</label>
+          <select name="type" id="type" class="form-control" required>
+            <option value="Benefit">Benefit</option>
+            <option value="Cost">Cost</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-cancel">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import '../js/main.js';
+    import { Auth } from '../js/auth.js';
+    import { CriteriaModule } from '../js/criteria.js';
+    Auth.requireAuth('admin');
+    CriteriaModule.init();
+  </script>
+    <script src="../js/custom-dropdown.js"></script>
+</body>
+</html>

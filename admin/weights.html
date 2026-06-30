@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bobot Kriteria — Influencer SPK</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/form.css">
+  <link rel="stylesheet" href="../css/animation.css">
+</head>
+<body class="app-body fade-in">
+
+  <nav class="global-nav"></nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <div class="app-layout">
+      <aside class="sidebar"><nav class="sidebar-nav"></nav></aside>
+
+      <main class="main-content" id="main-content">
+        <header class="page-header">
+          <div class="page-header-title">Bobot Kriteria (Default)</div>
+          <div class="page-header-actions">
+            <button class="btn btn-primary" id="btn-save" disabled>Simpan Bobot</button>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <div class="content-container text-heavy">
+            <p class="t-body text-muted mb-lg">Pilih preset untuk memulai cepat, atau atur sendiri. <strong>Auto-balance</strong> akan menjaga total tetap 100% secara otomatis.</p>
+
+            <!-- Quick-start presets -->
+            <div class="presets-section">
+              <div class="presets-label">Mulai Cepat</div>
+              <div class="presets-grid">
+                <button class="preset-card" data-preset="equal">
+                  <div class="preset-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"></line><line x1="7" y1="12" x2="17" y2="12"></line><path d="M7 12l-2 5h4l-2-5M17 12l-2 5h4l-2-5"></path></svg>
+                  </div>
+                  <div class="preset-name">Distribusi Merata</div>
+                  <div class="preset-desc">Semua kriteria sama besar</div>
+                </button>
+                <button class="preset-card" data-preset="engagement">
+                  <div class="preset-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                  </div>
+                  <div class="preset-name">Fokus Engagement</div>
+                  <div class="preset-desc">Prioritas interaksi tinggi</div>
+                </button>
+                <button class="preset-card" data-preset="audience">
+                  <div class="preset-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                  </div>
+                  <div class="preset-name">Fokus Audiens</div>
+                  <div class="preset-desc">Prioritas target pasar</div>
+                </button>
+                <button class="preset-card" data-preset="balanced">
+                  <div class="preset-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path><path d="m5 3 1 2.5L8.5 6 6 7 5 9.5 4 7 1.5 6 4 5.5z"></path><path d="m19 17 1 2.5 2.5.5-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"></path></svg>
+                  </div>
+                  <div class="preset-name">Seimbang</div>
+                  <div class="preset-desc">Campuran optimal</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Total weight + auto-balance toggle -->
+            <div class="dashboard-card mb-lg" style="border-radius:var(--rounded-lg);background:var(--color-canvas);padding:var(--spacing-md)">
+              <div class="flex justify-between items-center mb-xs">
+                <div>
+                  <span class="t-body-strong">Total Bobot</span>
+                  <div class="t-caption text-muted mt-xs" id="total-status">Atur bobot hingga 100%</div>
+                </div>
+                <div class="flex items-center" style="gap:var(--spacing-lg)">
+                  <label class="auto-balance-toggle">
+                    <input type="checkbox" id="auto-balance" checked>
+                    <span class="toggle-switch"></span>
+                    <span class="toggle-label">Auto-balance</span>
+                  </label>
+                  <span class="t-display-md" id="total-weight">0%</span>
+                </div>
+              </div>
+              <div class="weight-bar-container">
+                <div id="total-bar" class="weight-bar-fill"></div>
+              </div>
+              <div id="normalize-row" class="normalize-row" style="display:none;">
+                <button class="btn btn-secondary" id="btn-normalize" style="font-size:13px;padding:6px 16px;">Samakan ke 100%</button>
+              </div>
+            </div>
+
+            <div id="weights-container"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import '../js/main.js';
+    import { Auth } from '../js/auth.js';
+    import { WeightModule } from '../js/weight.js';
+    Auth.requireAuth('admin');
+    WeightModule.init();
+  </script>
+</body>
+</html>

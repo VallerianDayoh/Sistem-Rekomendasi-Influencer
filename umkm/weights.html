@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atur Prioritas — Influencer SPK</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/form.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/animation.css">
+</head>
+<body class="app-body fade-in">
+
+  <nav class="global-nav"></nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <div class="app-layout">
+      <aside class="sidebar"><nav class="sidebar-nav"></nav></aside>
+
+      <main class="main-content" id="main-content">
+        <header class="page-header">
+          <div class="page-header-title">Atur Prioritas Kriteria</div>
+          <div class="page-header-actions">
+            <button class="btn btn-secondary" id="btn-save">Simpan Bobot</button>
+            <button class="btn btn-primary" id="btn-generate" disabled>Generate Recommendation</button>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <div class="content-container text-heavy">
+            <p class="t-body text-muted mb-lg">Pilih preset untuk memulai cepat, atau atur sendiri. <strong>Auto-balance</strong> akan menjaga total tetap 100% secara otomatis.</p>
+
+            <!-- Promotion Brief form (PBI-04: kategori produk & target audiens) -->
+            <div class="dashboard-card brief-card mb-lg">
+              <div class="brief-header">
+                <div class="brief-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </div>
+                <div>
+                  <h2 class="brief-title">Brief Kampanye Anda</h2>
+                  <p class="brief-subtitle">Isi kebutuhan promosi agar sistem memahami konteks kampanye Anda</p>
+                </div>
+              </div>
+
+              <form id="brief-form" autocomplete="off">
+                <div class="brief-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="brief-product">Kategori Produk</label>
+                    <select id="brief-product" class="form-control" required>
+                      <option value="">— Pilih kategori —</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="brief-product-detail">Nama / Detail Produk</label>
+                    <input type="text" id="brief-product-detail" class="form-control" placeholder="cth: Krim wajah local brand X" maxlength="60">
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="brief-audience">Target Audiens</label>
+                    <select id="brief-audience" class="form-control" required>
+                      <option value="">— Pilih target —</option>
+                      <option value="Remaja 13-17">Remaja (13-17 th)</option>
+                      <option value="Anak Muda 18-24">Anak Muda (18-24 th)</option>
+                      <option value="Dewasa Muda 25-34">Dewasa Muda (25-34 th)</option>
+                      <option value="Dewasa 35-44">Dewasa (35-44 th)</option>
+                      <option value="Orang Tua 45+">Orang Tua (45+ th)</option>
+                      <option value="Semua Usia">Semua Usia</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="brief-goal">Tujuan Kampanye</label>
+                    <select id="brief-goal" class="form-control">
+                      <option value="Awareness">Brand Awareness</option>
+                      <option value="Engagement">Engagement</option>
+                      <option value="Conversion">Penjualan / Konversi</option>
+                      <option value="Launching">Product Launching</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group full">
+                    <label class="form-label" for="brief-notes">Catatan Tambahan <span class="text-muted">(opsional)</span></label>
+                    <textarea id="brief-notes" class="form-control" rows="2" maxlength="200" placeholder="cth: hindari audiens di luar Jabodetabek, prefer mikro-influencer, dll."></textarea>
+                  </div>
+                </div>
+
+                <div class="brief-footer">
+                  <span class="brief-saved" id="brief-saved-indicator" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Tersimpan</span>
+                  </span>
+                  <button type="submit" class="btn btn-secondary">Simpan Brief</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Quick-start presets -->
+            <div class="presets-section">
+              <div class="presets-label">Mulai Cepat</div>
+              <div class="presets-grid">
+                <button class="preset-card" data-preset="equal">
+                  <div class="preset-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"></line><line x1="7" y1="12" x2="17" y2="12"></line><path d="M7 12l-2 5h4l-2-5M17 12l-2 5h4l-2-5"></path></svg>
+                  </div>
+                  <div class="preset-name">Distribusi Merata</div>
+                  <div class="preset-desc">Semua kriteria sama besar</div>
+                </button>
+                <button class="preset-card" data-preset="engagement">
+                  <div class="preset-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                  </div>
+                  <div class="preset-name">Fokus Engagement</div>
+                  <div class="preset-desc">Prioritas interaksi tinggi</div>
+                </button>
+                <button class="preset-card" data-preset="audience">
+                  <div class="preset-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                  </div>
+                  <div class="preset-name">Fokus Audiens</div>
+                  <div class="preset-desc">Prioritas target pasar</div>
+                </button>
+                <button class="preset-card" data-preset="balanced">
+                  <div class="preset-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path><path d="m5 3 1 2.5L8.5 6 6 7 5 9.5 4 7 1.5 6 4 5.5z"></path><path d="m19 17 1 2.5 2.5.5-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"></path></svg>
+                  </div>
+                  <div class="preset-name">Seimbang</div>
+                  <div class="preset-desc">Campuran optimal</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Total weight + auto-balance toggle -->
+            <div class="dashboard-card mb-lg" style="border-radius:var(--rounded-lg);background:var(--color-canvas);padding:var(--spacing-md)">
+              <div class="flex justify-between items-center mb-xs">
+                <div>
+                  <span class="t-body-strong">Total Bobot</span>
+                  <div class="t-caption text-muted mt-xs" id="total-status">Atur bobot hingga 100%</div>
+                </div>
+                <div class="flex items-center" style="gap:var(--spacing-lg)">
+                  <label class="auto-balance-toggle">
+                    <input type="checkbox" id="auto-balance" checked>
+                    <span class="toggle-switch"></span>
+                    <span class="toggle-label">Auto-balance</span>
+                  </label>
+                  <span class="t-display-md" id="total-weight">0%</span>
+                </div>
+              </div>
+              <div class="weight-bar-container">
+                <div id="total-bar" class="weight-bar-fill"></div>
+              </div>
+              <div id="normalize-row" class="normalize-row" style="display:none;">
+                <button class="btn btn-secondary" id="btn-normalize" style="font-size:13px;padding:6px 16px;">Samakan ke 100%</button>
+              </div>
+            </div>
+
+            <div id="weights-container"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import '../js/main.js';
+    import { Auth } from '../js/auth.js';
+    import { WeightModule } from '../js/weight.js';
+    import { appStorage } from '../js/storage.js';
+    import { App } from '../js/main.js';
+    Auth.requireAuth('umkm');
+    WeightModule.init();
+
+    // --- Promotion Brief form (PBI-04) ---
+    const briefForm    = document.getElementById('brief-form');
+    const briefSaved   = document.getElementById('brief-saved-indicator');
+    const ROLE         = 'umkm';
+
+    // Load existing brief
+    const existing = appStorage.getBrief(ROLE);
+    if (existing) {
+      const setIf = (id, v) => { const elx = document.getElementById(id); if (elx && v != null) elx.value = v; };
+      setIf('brief-product',        existing.product);
+      setIf('brief-product-detail', existing.productDetail);
+      setIf('brief-audience',       existing.audience);
+      setIf('brief-goal',           existing.goal);
+      setIf('brief-notes',          existing.notes);
+      briefSaved.hidden = false;
+    }
+
+    briefForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = {
+        product:        document.getElementById('brief-product').value,
+        productDetail:  document.getElementById('brief-product-detail').value,
+        audience:       document.getElementById('brief-audience').value,
+        goal:           document.getElementById('brief-goal').value,
+        notes:          document.getElementById('brief-notes').value
+      };
+      appStorage.saveBrief(ROLE, data);
+      briefSaved.hidden = false;
+      App.showToast('Brief kampanye tersimpan', 'success');
+    });
+  </script>
+    <script src="../js/custom-dropdown.js"></script>
+</body>
+</html>

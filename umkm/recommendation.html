@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rekomendasi Influencer — Influencer SPK</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/table.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/form.css">
+  <link rel="stylesheet" href="../css/animation.css">
+  <style>
+    .rank-cell { font-weight: 600; }
+    .rank-cell .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--color-canvas-parchment);
+      color: var(--color-ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .rank-cell .rank-badge.gold   { background: linear-gradient(135deg, #FFD700, #FFA500); color: #fff; }
+    .rank-cell .rank-badge.silver { background: linear-gradient(135deg, #C0C0C0, #909090); color: #fff; }
+    .rank-cell .rank-badge.bronze { background: linear-gradient(135deg, #CD7F32, #8B4513); color: #fff; }
+    .filter-row .form-control { height: 38px; padding: 0 12px; font-size: 14px; }
+  </style>
+</head>
+<body class="app-body fade-in">
+
+  <nav class="global-nav"></nav>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <div class="app-layout">
+      <aside class="sidebar"><nav class="sidebar-nav"></nav></aside>
+
+      <main class="main-content" id="main-content">
+        <header class="page-header">
+          <div class="page-header-title">Hasil Rekomendasi</div>
+          <div class="page-header-actions">
+            <a href="detail.html?idx=0" class="btn btn-secondary">Detail Perhitungan</a>
+            <a href="weights.html" class="btn btn-primary">Buat Ulang</a>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <div class="content-container">
+
+            <!-- Hero highlight -->
+            <div class="dashboard-card mb-xl" style="background:var(--color-canvas);border-radius:var(--rounded-lg);padding:var(--spacing-xl);text-align:center">
+              <p class="t-caption text-muted mb-sm">Rekomendasi Terbaik</p>
+              <img id="top-avatar" src="" class="highlight-avatar" style="width:120px;height:120px;margin:0 auto var(--spacing-md)" alt="Avatar">
+              <h2 class="t-display-md mb-xs" id="top-name">—</h2>
+              <p class="t-body text-muted mb-md" id="top-desc">—</p>
+              <span class="badge badge-recommended" style="font-size:15px;padding:6px 18px" id="top-score">Score: —</span>
+            </div>
+
+            <!-- Toolbar with filters -->
+            <div class="flex items-center justify-between mb-md filter-row" style="gap: var(--spacing-sm); flex-wrap: wrap;">
+              <h3 class="t-body-strong" style="margin:0">Ranking Keseluruhan</h3>
+              <div class="flex items-center" style="gap: var(--spacing-xs); flex-wrap: wrap;">
+                <input type="text" id="search-input" class="form-control" placeholder="Cari nama / kategori…" style="width: 220px;">
+                <select id="filter-platform" class="form-control" style="width: 150px;">
+                  <option value="all">Semua Platform</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="YouTube">YouTube</option>
+                </select>
+                <select id="filter-category" class="form-control" style="width: 170px;">
+                  <option value="all">Semua Kategori</option>
+                </select>
+                <span class="t-caption text-muted" id="result-count" style="margin-left: var(--spacing-xs);"></span>
+              </div>
+            </div>
+
+            <!-- Full ranking table -->
+            <div class="table-container">
+              <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Influencer</th>
+                    <th>Platform</th>
+                    <th>Followers</th>
+                    <th>Kategori</th>
+                    <th>Nilai (Vi)</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+              </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import '../js/main.js';
+    import { Auth } from '../js/auth.js';
+    import { RankingModule } from '../js/ranking.js';
+    import { appStorage } from '../js/storage.js';
+    import { formatNumber, sanitizeHTML, Icons, el } from '../js/utils.js';
+
+    Auth.requireAuth('umkm');
+
+    // Only auto-calculate when explicitly requested (from "Generate" button)
+    // or when no cached UMKM result exists; otherwise use the cached result
+    // to avoid flooding history on every page refresh.
+    const freshRequested = sessionStorage.getItem('freshCalculation') === 'umkm';
+    if (freshRequested) sessionStorage.removeItem('freshCalculation');
+    const hasUkmkHistory = appStorage.getAll('history').some(h => h.role === 'umkm');
+    RankingModule.init(freshRequested || !hasUkmkHistory, 'umkm');
+
+    // Populate highlight card (always shows absolute top)
+    const result = RankingModule.result;
+    if (result && result.ranking && result.ranking.length > 0) {
+      const top  = result.ranking[0];
+      const infs = appStorage.getAll('influencers');
+      const inf  = infs.find(i => i.id === top.id);
+
+      document.getElementById('top-name').textContent  = top.name;
+      document.getElementById('top-score').textContent = `Score: ${top.score}`;
+      document.getElementById('top-desc').textContent  =
+        `${top.platform} • ${formatNumber(top.followers)} Followers${inf ? ' • ' + inf.category : ''}`;
+      if (inf) document.getElementById('top-avatar').src = inf.picture;
+    }
+
+    // Filtering for ranking table
+    const tbody         = document.getElementById('table-body');
+    const searchInput   = document.getElementById('search-input');
+    const platformSel   = document.getElementById('filter-platform');
+    const categorySel   = document.getElementById('filter-category');
+    const countLabel    = document.getElementById('result-count');
+    const infs          = appStorage.getAll('influencers');
+
+    // Populate categories dynamically
+    const cats = [...new Set(infs.map(i => i.category))].sort();
+    cats.forEach(cat => {
+      const opt = el('option');
+      opt.value = cat;
+      opt.textContent = cat;
+      categorySel.appendChild(opt);
+    });
+
+    function renderFilteredRanking() {
+      if (!result || !result.ranking) return;
+
+      const term     = (searchInput.value || '').toLowerCase();
+      const platform = platformSel.value;
+      const category = categorySel.value;
+
+      tbody.innerHTML = '';
+      let displayRank = 0;
+      let shown = 0;
+
+      result.ranking.forEach((item) => {
+        const inf = infs.find(i => i.id === item.id);
+        if (!inf) return;
+
+        if (term && !inf.name.toLowerCase().includes(term) && !inf.category.toLowerCase().includes(term)) return;
+        if (platform !== 'all' && inf.platform !== platform) return;
+        if (category !== 'all' && inf.category !== category) return;
+
+        displayRank++;
+        shown++;
+
+        const badgeClass = item.status === 'Recommended' ? 'badge-recommended'
+                          : (item.status === 'Good' ? 'badge-good' : 'badge-average');
+
+        let rankClass = '';
+        if (displayRank === 1) rankClass = 'gold';
+        else if (displayRank === 2) rankClass = 'silver';
+        else if (displayRank === 3) rankClass = 'bronze';
+
+        const tr = el('tr');
+        tr.innerHTML = `
+          <td class="rank-cell">
+            <span class="rank-badge ${rankClass}">${displayRank}</span>
+          </td>
+          <td class="td-avatar">
+            <img src="${sanitizeHTML(inf.picture)}" alt="${sanitizeHTML(inf.name)}" onerror="this.outerHTML='<div class=\\'avatar-placeholder\\'>${sanitizeHTML(inf.name.substring(0,2).toUpperCase())}</div>'">
+            <div>
+              <div style="font-weight:600">${sanitizeHTML(inf.name)}</div>
+              <div class="text-muted" style="font-size:12px">${sanitizeHTML(inf.username)}</div>
+            </div>
+          </td>
+          <td>${sanitizeHTML(inf.platform)}</td>
+          <td>${formatNumber(inf.followers)}</td>
+          <td>${sanitizeHTML(inf.category)}</td>
+          <td style="font-weight:600">${sanitizeHTML(item.score)}</td>
+          <td><span class="badge ${badgeClass}">${sanitizeHTML(item.status)}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      if (shown === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted" style="padding: 48px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:var(--spacing-xs)">
+            ${Icons.search}
+            <span>Tidak ada influencer yang cocok dengan filter saat ini.</span>
+          </div>
+        </td></tr>`;
+        countLabel.textContent = '0 hasil';
+      } else {
+        countLabel.textContent = `${shown} dari ${result.ranking.length} influencer`;
+      }
+    }
+
+    searchInput.addEventListener('input', renderFilteredRanking);
+    platformSel.addEventListener('change', renderFilteredRanking);
+    categorySel.addEventListener('change', renderFilteredRanking);
+
+    renderFilteredRanking();
+  </script>
+    <script src="../js/custom-dropdown.js"></script>
+</body>
+</html>
